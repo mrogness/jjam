@@ -17,6 +17,8 @@ public:
      * @param request The request to fulfill.
      */
     virtual void fulfillRequest(libcamera::Request *request) = 0;
+
+    RequestHandler() = default;
 };
 
 } // namespace RPiCamera

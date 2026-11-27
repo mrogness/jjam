@@ -15,6 +15,7 @@ class CameraConfig {
 private:
     std::shared_ptr<libcamera::Camera> camera;               /**< Camera object to make configs */
     std::shared_ptr<libcamera::CameraConfiguration> config;  /**< libcamera configuration object */
+    bool init = false;                                       /**< Boolean to check if object has been initialized */
 
 public:
     /**
@@ -29,9 +30,12 @@ public:
      * @param role   libcamera::StreamRole to configure this camera for.
      */
     CameraConfig(std::shared_ptr<libcamera::Camera> camera, libcamera::StreamRole role)
-        : camera(camera) {
+        : camera(camera), init(true) {
         config = camera->generateConfiguration({ role });
     }
+
+    /** @brief Return if this object has been initialized properly */
+    bool getInit(){ return init; }
 
     /**
      * @brief Compare another camera to this configured camera.

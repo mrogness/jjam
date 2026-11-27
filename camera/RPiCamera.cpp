@@ -6,10 +6,6 @@
 #include <cstddef>
 #include <iomanip>
 #include <iostream>
-#include <libcamera/camera.h>
-#include <libcamera/camera_manager.h>
-#include <libcamera/framebuffer_allocator.h>
-#include <libcamera/stream.h>
 #include <libyuv/convert_argb.h>
 #include <map>
 #include <memory>
@@ -24,6 +20,9 @@
 #include <libcamera/framebuffer.h>
 #include <libcamera/request.h>
 #include <libcamera/stream.h>
+#include <libcamera/camera.h>
+#include <libcamera/camera_manager.h>
+#include <libcamera/framebuffer_allocator.h>
 
 #include <sys/mman.h>
 #include <linux/dma-buf.h>
@@ -55,6 +54,12 @@ namespace RPiCamera{
         std::unique_ptr<libcamera::FrameBufferAllocator> allocator;
         Stream *bufferStream;
         std::vector<std::unique_ptr<Request>> allocatorRequests;
+
+        // Request handler
+        std::shared_ptr<RequestHandler> requestHandler;
+
+        // Keep track of running camera
+        bool running = false;
 
     public:
         /**
@@ -132,21 +137,26 @@ namespace RPiCamera{
         Configurations should apply to the same camera as the active camera. Also allocates
         frame buffers according to config.
 
-        \brief Set and validate configurations of this camera
+        @brief Set and validate configurations of this camera
         
-        \brief Set and validate configurations of this camera
-        \throws CameraInitException If there is no active camera or the configs aren't for
-        the active camera (use \ref setActiveCamera() and \ref createConfig() before this method).
+        @throws CameraInitException If there is no active camera or the configs aren't for
+        the active camera (use @ref setActiveCamera() and @ref createConfig() before this method).
         Also thrown if frame buffers couldn't be allocated.
         @param configs \ref CameraConfig Configurations to validate with the active camera.
+        
+        @returns @c true if operation completes successfully, @c false otherwise
          */
-        void makeConfiguration(CameraConfig configs){
+        bool makeConfiguration(CameraConfig configs){
             if(camID == ""){
                 throw CameraInitException("No active camera. Try the setActiveCamera() method.", 16);
             }
 
             if(!configs.camerasEqual(camera)){
                 throw CameraInitException("Given configuration doesn't match this camera. Try the createConfig() method.", 21);
+            }
+
+            if(running){
+                return false;
             }
 
             config = configs;
@@ -186,6 +196,45 @@ namespace RPiCamera{
 
                 allocatorRequests.push_back(std::move(request));
             }
+
+            return true;
+        }
+
+        /**
+        @brief Set the @ref RequestHandler object to use when handling requests
+
+        @param handler @c std::shared_ptr<RequestHandler> New RequestHandler
+        
+        @throws CameraInitException If no camera or configuration is initialized
+
+        @return @c true if action is completed successfully, @c false otherwise
+         */
+        bool setRequestHandler(std::shared_ptr<RequestHandler> handler){
+            if(camID == ""){
+                throw CameraInitException("No active camera. Try the setActiveCamera() method.", 16);
+            }
+
+            if(!config.getInit()){
+                throw CameraInitException("Camera configurations must be made before request handling", 30);
+            }
+
+            if(running){
+                return false;
+            }
+
+            // Disconnect if we've already initialized a requestHandler before
+            // connecting a new one
+            if(requestHandler){
+                camera->requestCompleted.disconnect(requestHandler.get());
+            }
+
+            requestHandler = handler;
+            camera->requestCompleted.connect(requestHandler.get(), &RequestHandler::fulfillRequest);
+
+            return true;
+        }
+
+        void startCamera(){
         }
 
         /**
@@ -195,12 +244,28 @@ namespace RPiCamera{
         \brief Close all resources used by RPiCamera
          */
         void close(){
-            camera->stop();
-            allocator->free(bufferStream);
-            allocator.reset();
-            config.close();
-            camera->release();
-            camera.reset();
+            if(camera){
+                camera->stop();
+            }
+
+            if(allocator){
+                allocator->free(bufferStream);
+                allocator.reset();
+            }
+
+            if(requestHandler){
+                camera->requestCompleted.disconnect(requestHandler.get());
+            }
+
+            if(config.getInit()){
+                config.close();
+            }
+
+            if(camera){
+                camera->release();
+                camera.reset();
+            }
+            
             cameras.clear();
             camManager->stop();
         }
