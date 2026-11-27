@@ -1,20 +1,15 @@
-#include "PNGImgWrite.h"
 #include "CameraInitException.h"
 #include "CameraConfig.h"
 #include "RequestHandler.h"
 
 #include <cstddef>
-#include <iomanip>
 #include <iostream>
 #include <libyuv/convert_argb.h>
-#include <map>
 #include <memory>
 #include <stdexcept>
-#include <thread>
 #include <vector>
-#include <filesystem>
 #include <cstdio>
-#include <future>
+#include <cerrno>
 
 #include <libcamera/libcamera.h>
 #include <libcamera/framebuffer.h>
@@ -27,13 +22,8 @@
 #include <sys/mman.h>
 #include <linux/dma-buf.h>
 #include <sys/ioctl.h>
-#include <cerrno>
-
-#include <libyuv.h>
-#include <pngwriter.h>
 
 using namespace libcamera;
-using namespace std::chrono_literals;
 
 namespace RPiCamera{
     class RPiCamera{
