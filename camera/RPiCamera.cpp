@@ -6,6 +6,7 @@
 #include <iostream>
 #include <libcamera/camera.h>
 #include <libcamera/camera_manager.h>
+#include <libcamera/framebuffer_allocator.h>
 #include <libcamera/stream.h>
 #include <libyuv/convert_argb.h>
 #include <map>
@@ -20,6 +21,7 @@
 #include <libcamera/libcamera.h>
 #include <libcamera/framebuffer.h>
 #include <libcamera/request.h>
+#include <libcamera/stream.h>
 
 #include <sys/mman.h>
 #include <linux/dma-buf.h>
@@ -119,6 +121,11 @@ namespace RPiCamera{
         // Configurations
         CameraConfig config; /** Configuration holder object */
 
+        // Frame buffers
+        std::unique_ptr<libcamera::FrameBufferAllocator> allocator;
+        Stream *bufferStream;
+        std::vector<std::unique_ptr<Request>> allocatorRequests;
+
     public:
         /**
         Construct a RPiCamera object. Initialize CameraManager and populate
@@ -143,7 +150,10 @@ namespace RPiCamera{
         }
 
         /**
-        Set the active camera and initialize current ID
+        Set the active camera and initialize current ID. Also initializes @c FrameBufferAllocator
+        for the camera.
+
+        \brief Set the active camera and initialize current ID
 
         @param availableCameraIndex @c int Index of \ref getAvailableCameras() camera
         object of the camera to use
@@ -168,6 +178,9 @@ namespace RPiCamera{
             camID = cameras[availableCameraIndex]->id();
             camera = camManager->get(camID);
             camera->acquire();
+
+            // Initialize frame buffer allocator
+            allocator = std::make_unique<FrameBufferAllocator>(camera);
         }
 
         /**
@@ -186,11 +199,15 @@ namespace RPiCamera{
 
         /**
         Set and validate configurations of this camera based on configurations provided.
-        Configurations should apply to the same camera as the active camera.
+        Configurations should apply to the same camera as the active camera. Also allocates
+        frame buffers according to config.
+
+        \brief Set and validate configurations of this camera
         
         \brief Set and validate configurations of this camera
         \throws CameraInitException If there is no active camera or the configs aren't for
-        the active camera (use \ref setActiveCamera() and \ref createConfig() before this method)
+        the active camera (use \ref setActiveCamera() and \ref createConfig() before this method).
+        Also thrown if frame buffers couldn't be allocated.
         @param configs \ref CameraConfig Configurations to validate with the active camera.
          */
         void makeConfiguration(CameraConfig configs){
@@ -207,6 +224,38 @@ namespace RPiCamera{
             config.getConfiguration()->validate();
             std::cout << "Validated config: " << config.getStreamConfig().toString() << std::endl;
             camera->configure(config.getConfiguration().get());
+
+            // Allocate frame buffers
+            std::cout << "Allocating frame buffers... ";
+            for(StreamConfiguration &cfg : *config.getConfiguration()){
+                int ret = allocator->allocate(cfg.stream());
+                if(ret < 0){
+                    throw CameraInitException("Couldn't allocate frame buffers", 25);
+                }
+
+                size_t allocated = allocator->buffers(cfg.stream()).size();
+            }
+            std::cout << "...done" << std::endl;
+
+            // Set frame buffer pointers
+            bufferStream = config.getStreamConfig().stream();
+            const std::vector<std::unique_ptr<FrameBuffer>> &buffers = allocator->buffers(bufferStream);
+
+            // Create requests
+            for(unsigned int i = 0; i < buffers.size(); ++i){
+                std::unique_ptr<Request> request = camera->createRequest();
+                if(!request){
+                    throw CameraInitException("Can't create allocate request", 27);
+                }
+
+                const std::unique_ptr<FrameBuffer> &buffer = buffers[i];
+                int ret = request->addBuffer(bufferStream, buffer.get());
+                if(ret < 0){
+                    throw CameraInitException("Can't set buffer for request", 26);
+                }
+
+                allocatorRequests.push_back(std::move(request));
+            }
         }
 
         /**
