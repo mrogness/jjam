@@ -266,6 +266,8 @@ namespace RPiCamera{
          */
         void close(){
             camera->stop();
+            allocator->free(bufferStream);
+            allocator.reset();
             config.close();
             camera->release();
             camera.reset();
