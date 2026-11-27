@@ -237,6 +237,11 @@ namespace RPiCamera{
             return true;
         }
 
+        /**
+        @brief Start the camera and queue requests.
+
+        @throws @ref CameraInitException if unready (this should be the last step in initialization)
+         */
         void startCamera(){
             if(camID == ""){
                 throw CameraInitException("No active camera. Try the setActiveCamera() method.", 16);
