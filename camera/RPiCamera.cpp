@@ -44,7 +44,6 @@ namespace RPiCamera{
 
         // Configurations
         std::unique_ptr<CameraConfiguration> config; /** Basic configurator object */
-        StreamConfiguration &streamConfig; /** Stream configurator */
 
     public:
         /**
