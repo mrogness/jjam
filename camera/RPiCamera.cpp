@@ -173,7 +173,8 @@ namespace RPiCamera{
         /**
         Create and return a \ref CameraConfig object for the selected camera
 
-        \throws CameraInitExxception Throw if there is no active camera
+        \throws CameraInitException Throw if there is no active camera
+        @param role @c libcamera::StreamRole StreamRole that the camera should use
          */
         CameraConfig createConfig(StreamRole role){
             if(camID == ""){
@@ -183,6 +184,15 @@ namespace RPiCamera{
             return CameraConfig(camera, role);
         }
 
+        /**
+        Set and validate configurations of this camera based on configurations provided.
+        Configurations should apply to the same camera as the active camera.
+        
+        \brief Set and validate configurations of this camera
+        \throws CameraInitException If there is no active camera or the configs aren't for
+        the active camera (use \ref setActiveCamera() and \ref createConfig() before this method)
+        @param configs \ref CameraConfig Configurations to validate with the active camera.
+         */
         void makeConfiguration(CameraConfig configs){
             if(camID == ""){
                 throw CameraInitException("No active camera. Try the setActiveCamera() method.", 16);
