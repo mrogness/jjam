@@ -229,12 +229,39 @@ namespace RPiCamera{
             }
 
             requestHandler = handler;
+
+            // Run request setup code before connecting
+            requestHandler->setup();
             camera->requestCompleted.connect(requestHandler.get(), &RequestHandler::fulfillRequest);
 
             return true;
         }
 
         void startCamera(){
+            if(camID == ""){
+                throw CameraInitException("No active camera. Try the setActiveCamera() method.", 16);
+            }
+
+            if(!config.getInit()){
+                throw CameraInitException("Camera configurations must be made before request handling", 30);
+            }
+
+            if(!requestHandler){
+                throw CameraInitException("Camera cannot run without a request handler", 31);
+            }
+
+            if(running){
+                throw CameraInitException("Camera already started; cannot start again", 30);
+            }
+
+            // All ready
+            running = true;
+            camera->start();
+            for(std::unique_ptr<Request> &request : allocatorRequests){
+                camera->queueRequest(request.get());
+            }
+
+            requestHandler->end();
         }
 
         /**
@@ -268,10 +295,38 @@ namespace RPiCamera{
             
             cameras.clear();
             camManager->stop();
+
+            // Run finish code in request handler
+            if(requestHandler){
+                requestHandler->finish();
+            }
         }
 
         ~RPiCamera(){
-            close();
+            if(camera){
+                camera->stop();
+            }
+
+            if(allocator){
+                allocator->free(bufferStream);
+                allocator.reset();
+            }
+
+            if(requestHandler){
+                camera->requestCompleted.disconnect(requestHandler.get());
+            }
+
+            if(config.getInit()){
+                config.close();
+            }
+
+            if(camera){
+                camera->release();
+                camera.reset();
+            }
+            
+            cameras.clear();
+            camManager->stop();
         }
     };
 }
