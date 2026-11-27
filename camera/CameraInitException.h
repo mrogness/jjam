@@ -4,6 +4,8 @@
 #include <exception>
 #include <string>
 
+namespace RPiCamera {
+
 /**
 \class CameraInitException
 
@@ -28,5 +30,7 @@ public:
     const char* what() const noexcept override { return msg.c_str(); }
     int code() const noexcept { return errCode; }
 };
+
+}
 
 #endif // CAMERA_INIT_EXCEPTION_H
