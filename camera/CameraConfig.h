@@ -13,7 +13,7 @@ namespace RPiCamera {
  */
 class CameraConfig {
 private:
-    std::shared_ptr<libcamera::Camera> camera;               /**< Camera object to make configs */
+    std::weak_ptr<libcamera::Camera> camera;               /**< Camera object to make configs */
     std::shared_ptr<libcamera::CameraConfiguration> config;  /**< libcamera configuration object */
     bool init = false;                                       /**< Boolean to check if object has been initialized */
 
@@ -26,7 +26,7 @@ public:
     /**
      * @brief Main constructor. Spins up config objects based on camera and role.
      *
-     * @param camera std::shared_ptr<libcamera::Camera> to make configs for.
+     * @param camera std::weak_ptr<libcamera::Camera> to make configs for.
      * @param role   libcamera::StreamRole to configure this camera for.
      */
     CameraConfig(std::shared_ptr<libcamera::Camera> camera, libcamera::StreamRole role)
@@ -44,7 +44,7 @@ public:
      * @return true if both point to the same camera.
      */
     bool camerasEqual(const std::shared_ptr<libcamera::Camera> &otherCamera) const {
-        return camera == otherCamera;
+        return camera.lock() == otherCamera;
     }
 
     /**

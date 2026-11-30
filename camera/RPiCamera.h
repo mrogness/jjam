@@ -50,18 +50,18 @@ public:
 
     ~RPiCamera();
 
-    /** @brief Get the cameras available on this system. */
-    std::vector<std::shared_ptr<libcamera::Camera>> getAvailableCameras() const;
+    /** @brief Get the ids of cameras available on this system. */
+    std::vector<std::string> getAvailableCameras() const;
 
     /**
      * @brief Set the active camera, acquire it, and create its frame buffer allocator.
      *
-     * @param availableCameraIndex Index into getAvailableCameras().
+     * @param id ID of camera to set active. A list of these can be retrieved from @ref getAvailableCameras().
      * @throws CameraInitException If no cameras exist, a camera is already set,
      *         or the camera can't be acquired.
      * @throws std::out_of_range If the index is outside getAvailableCameras().
      */
-    void setActiveCamera(int availableCameraIndex);
+    void setActiveCamera(std::string id);
 
     /**
      * @brief Create a CameraConfig for the active camera.

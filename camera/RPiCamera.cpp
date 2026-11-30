@@ -17,11 +17,18 @@ RPiCamera::~RPiCamera() {
     close();
 }
 
-std::vector<std::shared_ptr<Camera>> RPiCamera::getAvailableCameras() const {
-    return cameras;
+std::vector<std::string> RPiCamera::getAvailableCameras() const {
+    // Get ids, return those as a vector
+    std::vector<std::string> result;
+    result.reserve(cameras.size());
+    for(const std::shared_ptr<Camera> &camera : cameras){
+        result.push_back(camera->id());
+    }
+
+    return result;
 }
 
-void RPiCamera::setActiveCamera(int availableCameraIndex) {
+void RPiCamera::setActiveCamera(std::string id) {
     if (cameras.empty()) {
         throw CameraInitException("No cameras available to set", 15);
     }
@@ -29,13 +36,7 @@ void RPiCamera::setActiveCamera(int availableCameraIndex) {
     if (!camID.empty()) {
         throw CameraInitException("Active camera already set", 15);
     }
-
-    if (availableCameraIndex < 0 ||
-        static_cast<size_t>(availableCameraIndex) >= cameras.size()) {
-        throw std::out_of_range("Index must be inside range of getAvailableCameras() vector");
-    }
-
-    std::string id = cameras[availableCameraIndex]->id();
+    
     std::shared_ptr<Camera> selected = camManager->get(id);
     if (!selected || selected->acquire() < 0) {
         throw CameraInitException("Couldn't acquire camera " + id, 17);
