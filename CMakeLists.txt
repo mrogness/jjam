@@ -17,6 +17,11 @@ target_include_directories(hardware_loop PUBLIC
 
 add_subdirectory(display)
 
+if(JJAM_CAMERA)
+  find_package(PkgConfig REQUIRED)
+  add_subdirectory(camera)
+endif()
+
 if(JJAM_BUILD_APP)
   find_package(PkgConfig REQUIRED)
   add_subdirectory(camera)
