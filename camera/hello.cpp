@@ -31,7 +31,7 @@ using namespace std::chrono_literals;
 static std::shared_ptr<Camera> camera;
 
 // Define PNGImgWriter
-static std::promise<std::unique_ptr<PNGImgWrite>> writerPromise;
+static std::promise<std::unique_ptr<RPiCamera::PNGImgWrite>> writerPromise;
 
 /*
 Sync CPU to buffer in order to ensure proper cacheing when reading JPEG data
@@ -174,7 +174,7 @@ static void requestComplete(Request *request){
             
             // Set imgWriter
             //(rgbData, rgbData.size(), width, height, rgbStride, "capture.png");
-            auto writer = std::make_unique<PNGImgWrite>(std::move(rgbData), static_cast<int>(width), static_cast<int>(height), rgbStride, "capture.png");
+            auto writer = std::make_unique<RPiCamera::PNGImgWrite>(std::move(rgbData), static_cast<int>(width), static_cast<int>(height), rgbStride, "capture.png");
             // Deliver the writer to main().
             writerPromise.set_value(std::move(writer));
 
