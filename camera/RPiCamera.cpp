@@ -1,6 +1,6 @@
 #include "CameraInitException.h"
 #include "CameraConfig.h"
-#include "RequestHandler.h"
+#include "RequestHandler/RequestHandler.h"
 
 #include <cstddef>
 #include <iostream>
@@ -24,21 +24,22 @@
 #include <sys/ioctl.h>
 
 using namespace libcamera;
+using namespace RPiCamera::RequestHandler;
 
 namespace RPiCamera{
     class RPiCamera{
     private:
         // Old Statics
-        std::shared_ptr<Camera> camera; /** Pointer to active camera in use */
-        // std::promise<std::unique_ptr<PNGImgWrite>> writerPromise; /** Promise of PNGwriter object */
+        std::shared_ptr<Camera> camera; /**< Pointer to active camera in use */
+        // std::promise<std::unique_ptr<PNGImgWrite>> writerPromise; /**< Promise of PNGwriter object */
 
         // Camera Locals
-        std::unique_ptr<CameraManager> camManager; /** Camera system information */
-        std::vector<std::shared_ptr<Camera>> cameras; /** Cameras that are available */
-        std::string camID = ""; /** System ID of camera currently in use */
+        std::unique_ptr<CameraManager> camManager; /**< Camera system information */
+        std::vector<std::shared_ptr<Camera>> cameras; /**< Cameras that are available */
+        std::string camID = ""; /**< System ID of camera currently in use */
 
         // Configurations
-        CameraConfig config; /** Configuration holder object */
+        CameraConfig config; /**< Configuration holder object */
 
         // Frame buffers
         std::unique_ptr<libcamera::FrameBufferAllocator> allocator;
@@ -46,7 +47,7 @@ namespace RPiCamera{
         std::vector<std::unique_ptr<Request>> allocatorRequests;
 
         // Request handler
-        std::shared_ptr<RequestHandler> requestHandler;
+        std::shared_ptr<AbstractRequestHandler> requestHandler;
 
         // Keep track of running camera
         bool running = false;
@@ -193,13 +194,13 @@ namespace RPiCamera{
         /**
         @brief Set the @ref RequestHandler object to use when handling requests
 
-        @param handler @c std::shared_ptr<RequestHandler> New RequestHandler
+        @param handler @c std::shared_ptr<AbstractRequestHandler> New RequestHandler
         
         @throws CameraInitException If no camera or configuration is initialized
 
         @return @c true if action is completed successfully, @c false otherwise
          */
-        bool setRequestHandler(std::shared_ptr<RequestHandler> handler){
+        bool setRequestHandler(std::shared_ptr<AbstractRequestHandler> handler){
             if(camID == ""){
                 throw CameraInitException("No active camera. Try the setActiveCamera() method.", 16);
             }
@@ -222,7 +223,7 @@ namespace RPiCamera{
 
             // Run request setup code before connecting
             requestHandler->setup();
-            camera->requestCompleted.connect(requestHandler.get(), &RequestHandler::fulfillRequest);
+            camera->requestCompleted.connect(requestHandler.get(), &AbstractRequestHandler::fulfillRequest);
 
             return true;
         }

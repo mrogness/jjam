@@ -3,14 +3,14 @@
 
 #include <libcamera/libcamera.h>
 
-namespace RPiCamera {
+namespace RPiCamera::RequestHandler {
 
 /**
  * @brief Interface for objects that handle completed camera requests.
  */
-class RequestHandler {
+class AbstractRequestHandler {
 public:
-    virtual ~RequestHandler() = default;
+    virtual ~AbstractRequestHandler() = default;
 
     /** @brief Run setup code before handling requests */
     virtual void setup() = 0;
@@ -27,7 +27,7 @@ public:
     /** @brief Run finish code after resources are closed */
     virtual void finish() = 0;
 
-    RequestHandler() = default;
+    AbstractRequestHandler() = default;
 };
 
 } // namespace RPiCamera
