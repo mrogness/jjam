@@ -5,6 +5,7 @@
 #include "RequestHandler.h"
 #include "../PNGImgWrite.h"
 
+#include <cstdlib>
 #include <libcamera/libcamera.h>
 
 #include <iomanip>
@@ -42,6 +43,7 @@ private:
     std::future<std::unique_ptr<PNGImgWrite>> writerFuture;
     std::unique_ptr<PNGImgWrite> writer;
     const char *filename;
+    bool debug;
 
     int syncBuffer(int fileDescriptor, __u64 flags){
         // Create sync object to tell the kernel to sync the buffer. Give it our flags
@@ -59,13 +61,24 @@ private:
     }
 
 public:
-    StillFramePNG(const char *filename) : filename(filename){}
+    /**
+     * @brief StillFramePNG constructor takes filename
+     * 
+     * To have a configurable filename, use this constructor to construct
+     * the RequestHandler using a specified filename.
+     *
+     * @param filename @c const @c char @c * C-String of the file name of
+     * the output file
+     * @param debug @c bool (optional) Output debug messages
+     */
+    StillFramePNG(const char *filename, bool debug = false) :
+            filename(filename), debug(debug) {}
 
     void setup() override {
         writerFuture = writerPromise.get_future();
     }
 
-    void fulfillRequest(libcamera::Request *request) override {
+    void fulfillRequest(Request *request) override {
         // Ignore if the request was cancelled
         if(request->status() == Request::RequestCancelled){
             return;
@@ -81,26 +94,30 @@ public:
             const FrameMetadata &metadata = buffer->metadata();
 
             // Print details
-            std::cout << "seq: " << std::setw(6) << std::setfill('0') << metadata.sequence << " bytesused: ";
-            unsigned int nplane = 0;
-            for(const FrameMetadata::Plane &plane : metadata.planes()){
-                std::cout << plane.bytesused;
-                if(++nplane < metadata.planes().size()){
-                    std::cout << "/";
+            if(debug){
+                std::cout << "seq: " << std::setw(6) << std::setfill('0') << metadata.sequence << " bytesused: ";
+                unsigned int nplane = 0;
+                for(const FrameMetadata::Plane &plane : metadata.planes()){
+                    std::cout << plane.bytesused;
+                    if(++nplane < metadata.planes().size()){
+                        std::cout << "/";
+                    }
                 }
+
+                std::cout << std::endl;
             }
 
-            std::cout << std::endl;
-
-            std::filesystem::path existingFile = "./capture.png";
+            std::filesystem::path existingFile = canonicalize_file_name(filename);
             if(!picAssembled && metadata.sequence == 10){
                 const StreamConfiguration &cfg = bufferPair.first->configuration();
-                // std::cout << "Format: " << cfg.pixelFormat.toString()
-                //     << ", width: " << cfg.size.width
-                //     << ", height: " << cfg.size.height
-                //     << ", stride: " << cfg.stride
-                //     << ", memory planes: " << buffer->planes().size()
-                //     << '\n';
+                if(debug){
+                    std::cout << "Format: " << cfg.pixelFormat.toString()
+                        << ", width: " << cfg.size.width
+                        << ", height: " << cfg.size.height
+                        << ", stride: " << cfg.stride
+                        << ", memory planes: " << buffer->planes().size()
+                        << '\n';
+                }
 
                 // Get data about storage in memory to prepare to read
                 //
@@ -143,26 +160,34 @@ public:
                     throw std::runtime_error("Could not prepare buffer for reading");
                 }
 
-                std::cout << "Get image property data\n";
                 // Properties of image data
+                if(debug){
+                    std::cout << "Get image property data\n";
+                }
                 const unsigned int width = static_cast<int>(cfg.size.width);
                 const unsigned int height = static_cast<int>(cfg.size.height);
                 const unsigned int stride = static_cast<int>(cfg.stride);
                 const unsigned int uvStride = stride / 2;
                 
-                std::cout << "Get YUV mapings\n";
                 // Get mappings of all frames of YUV
+                if(debug){
+                    std::cout << "Get YUV mapings\n";
+                }
                 const unsigned char *baseMapping = static_cast<const unsigned char *>(mapping);
                 const unsigned char *yData = baseMapping + buffer->planes()[0].offset;
                 const unsigned char *uData = baseMapping + buffer->planes()[1].offset;
                 const unsigned char *vData = baseMapping + buffer->planes()[2].offset;
 
-                std::cout << "Set RGB Expecteds\n";
                 // Expected RGB properties
+                if(debug){
+                    std::cout << "Set RGB Expecteds\n";
+                }
                 const int rgbStride = width * 3;
                 std::vector<std::uint8_t> rgbData(static_cast<std::size_t>(rgbStride) * height);
 
-                std::cout << "Convert to RGB\n";
+                if(debug){
+                    std::cout << "Convert to RGB\n";
+                }
                 // Convert YUV to RGB with libyuv
                 int rgbConversion = libyuv::I420ToRAW(
                     yData, stride,
@@ -172,7 +197,9 @@ public:
                     width, height
                 );
 
-                std::cout << "Sync CPU cash, unmap\n";
+                if(debug){
+                    std::cout << "Sync CPU cash, unmap\n";
+                }
                 // Sync up cache, done reading data from buffer
                 const int syncResult = syncBuffer(plane.fd.get(), DMA_BUF_SYNC_END | DMA_BUF_SYNC_READ);
                 const int unmap = munmap(mapping, mappingEnd);

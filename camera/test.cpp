@@ -1,6 +1,8 @@
+#include "CameraInitException.h"
 #include "RPiCamera.h"
 #include "CameraConfig.h"
-#include "RequestHandler/Empty.h"
+#include "RequestHandler/CameraInfo.h"
+#include "RequestHandler/RequestHandleException.h"
 #include <libcamera/libcamera.h>
 
 #include <memory>
@@ -26,14 +28,28 @@ int main(){
         return 0;
     }
 
-    cam.setActiveCamera(cameras[0]);
+    try{
+        cam.setActiveCamera(cameras[0]);
 
-    // Configure
-    RPiCamera::CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
-    cam.makeConfiguration(config);
-    cam.setRequestHandler(std::make_shared<RPiCamera::RequestHandler::Empty>());
+        // Configure
+        RPiCamera::CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
+        cam.makeConfiguration(config);
+        cam.setRequestHandler(std::make_shared<RPiCamera::RequestHandler::CameraInfo>());
 
-    cam.startCamera();
-    std::this_thread::sleep_for(3000ms);
-    cam.close();
+        cam.startCamera();
+        std::this_thread::sleep_for(3000ms);
+        cam.close();
+        
+        return 0;
+    }
+    catch(RPiCamera::CameraInitException e){
+        std::cerr << e.what() << std::endl;
+        cam.close();
+        return e.code();
+    }
+    catch(RPiCamera::RequestHandler::RequestHandleException e){
+        std::cerr << e.what() << std::endl;
+        cam.close();
+        return e.code();
+    }
 }

@@ -24,4 +24,12 @@ Request handlers also have `setup()`, `end()`, and `finish()` methods that are r
 
 Current request handlers are as follows:
 * **Empty**: Displays request information but doesn't try to touch data. This is a good libcamera diagnostic handler.
-* **StillFramePNG**: Saves as a still image, encoded as a PNG
+* **StillFramePNG**: Saves as a still image, encoded as a PNG. This handler has a constructor, which takes a C-string to be used as the filename.
+
+## Implementation Notes
+### Exceptions
+The classes in these namespaces will throw the `RPICamera::CameraInitException` (and rarely the `RPiCamera::RequestHandler::RequestHandleException`) without there being any `catch` statements along the way.
+
+Most `RPICamera::CameraInitException`s are thrown when client code failed to use the class in the right way (such as starting the camera before configurations have been made), though sometimes these may be used to report issues with libcamera.
+
+A `RPiCamera::RequestHandler::RequestHandleException` is only thrown if its pointer to the active camera becomes stale, which should not happen in regular use. (Though you may want to catch to avoid core dumps)
