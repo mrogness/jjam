@@ -1,6 +1,7 @@
 #ifndef RPICAMERA_REQUESTHANDLER_EMPTY_H
 #define RPICAMERA_REQUESTHANDLER_EMPTY_H
 
+#include "RequestHandleException.h"
 #include "RequestHandler.h"
 
 #include <libcamera/libcamera.h>
@@ -51,6 +52,13 @@ public:
 
             std::cout << std::endl;
         }
+
+        if(!camera.lock()){
+            throw RequestHandleException("Camera vanished before requests could requeue!", 10);
+        }
+        // Reuse buffers and request
+        request->reuse(libcamera::Request::ReuseBuffers);
+        camera.lock()->queueRequest(request);
     }
 
     void end() override {}

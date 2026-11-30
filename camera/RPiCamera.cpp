@@ -36,7 +36,7 @@ void RPiCamera::setActiveCamera(std::string id) {
     if (!camID.empty()) {
         throw CameraInitException("Active camera already set", 15);
     }
-    
+
     std::shared_ptr<Camera> selected = camManager->get(id);
     if (!selected || selected->acquire() < 0) {
         throw CameraInitException("Couldn't acquire camera " + id, 17);
@@ -137,7 +137,9 @@ bool RPiCamera::setRequestHandler(
         camera->requestCompleted.disconnect(requestHandler.get());
     }
 
+    // Prepare RequestHandler
     requestHandler = std::move(handler);
+    requestHandler->setCamera(camera);
 
     // Run request setup code before connecting
     requestHandler->setup();

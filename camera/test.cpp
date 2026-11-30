@@ -11,12 +11,12 @@
 using namespace std::chrono_literals;
 
 int main(){
-    RPiCamera::RPiCamera cam = RPiCamera::RPiCamera();
+    RPiCamera::RPiCamera cam;
 
-    std::vector<std::shared_ptr<libcamera::Camera>> cameras = cam.getAvailableCameras();
+    std::vector<std::string> cameras = cam.getAvailableCameras();
     std::cout << "Cameras:" << std::endl;
-    for(const std::shared_ptr<libcamera::Camera> &camera : cameras){
-        std::cout << camera->id() << std::endl;
+    for(const std::string &id : cameras){
+        std::cout << id << std::endl;
     }
     std::cout << std::endl;
     
@@ -26,7 +26,7 @@ int main(){
         return 0;
     }
 
-    cam.setActiveCamera(0);
+    cam.setActiveCamera(cameras[0]);
 
     // Configure
     RPiCamera::CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);

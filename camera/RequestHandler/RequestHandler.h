@@ -9,8 +9,14 @@ namespace RPiCamera::RequestHandler {
  * @brief Interface for objects that handle completed camera requests.
  */
 class AbstractRequestHandler {
+protected:
+    std::weak_ptr<libcamera::Camera> camera;
 public:
     virtual ~AbstractRequestHandler() = default;
+
+    void setCamera(std::shared_ptr<libcamera::Camera> cam){
+        camera = cam;
+    }
 
     /** @brief Run setup code before handling requests */
     virtual void setup() = 0;
