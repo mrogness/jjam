@@ -24,6 +24,7 @@ Request handlers also have `setup()`, `end()`, and `finish()` methods that are r
 
 Current request handlers are as follows:
 * **Empty**: Displays request information but doesn't try to touch data. This is a good libcamera diagnostic handler.
+* **CameraInfo**: Same as Empty, but also prints camera metadata for each frame in buffer. Doesn't use requeue.
 * **StillFramePNG**: Saves as a still image, encoded as a PNG. This handler has a constructor, which takes a C-string to be used as the filename.
 
 ## Implementation Notes
