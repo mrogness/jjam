@@ -8,3 +8,8 @@ add_executable(camera_hello hello.cpp PNGImgWrite.cpp)
 target_compile_features(camera_hello PRIVATE cxx_std_20)
 target_link_libraries(camera_hello PRIVATE
   PkgConfig::LIBCAMERA PNGwriter::PNGwriter ${LIBYUV_LIBRARY})
+
+add_executable(camera_test test.cpp PNGImgWrite.cpp RPiCamera.cpp)
+target_compile_features(camera_test PRIVATE cxx_std_20)
+target_link_libraries(camera_test PRIVATE
+  PkgConfig::LIBCAMERA PNGwriter::PNGwriter ${LIBYUV_LIBRARY})
