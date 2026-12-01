@@ -94,24 +94,24 @@ $(document).ready(function(){initNavTree('md_tts_README.html',''); initResizable
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Turns OCR text into one MP3 per sentence using <a href="https://github.com/OHF-Voice/piper1-gpl">Piper</a> and LAME.</p>
-<h1><a class="anchor" id="autotoc_md1"></a>
+<h1><a class="anchor" id="autotoc_md7"></a>
 Setup (Raspberry Pi)</h1>
 <div class="fragment"><div class="line">sudo apt install libmp3lame-dev</div>
 <div class="line">pipx install piper-tts            # or: pip install piper-tts in a virtual environment</div>
 <div class="line">mkdir -p ~/piper-voices &amp;&amp; cd ~/piper-voices</div>
 <div class="line">python3 -m piper.download_voices en_US-lessac-medium</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md2"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md8"></a>
 Build</h1>
 <p>From the top of the repo:</p>
 <div class="fragment"><div class="line">cmake -S . -B build -DPIPER_MODEL=$HOME/piper-voices/en_US-lessac-medium.onnx</div>
 <div class="line">cmake --build build</div>
 </div><!-- fragment --><p>If <code>piper</code> isn't on your PATH, add <code>-DPIPER_EXECUTABLE=/full/path/to/piper</code>.</p>
-<h1><a class="anchor" id="autotoc_md3"></a>
+<h1><a class="anchor" id="autotoc_md9"></a>
 Run</h1>
 <div class="fragment"><div class="line">./build/tts/tts_reader page.txt output/          # makes output/sentence_001.mp3 ...</div>
 <div class="line">./build/tts/tts_reader --split-only page.txt     # just print the sentences</div>
 </div><!-- fragment --><p><code>output/index.txt</code> lists each MP3 with the sentence it contains, in reading order. Running again on a new page removes the old <code>sentence_*.mp3</code> files first.</p>
-<h1><a class="anchor" id="autotoc_md4"></a>
+<h1><a class="anchor" id="autotoc_md10"></a>
 Using it from other code</h1>
 <p>Link to the <code>tts</code> library in CMake (<code>target_link_libraries(ocr_app PRIVATE tts)</code>), then:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;tts/tts_pipeline.h&quot;</span></div>

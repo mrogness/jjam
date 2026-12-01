@@ -90,9 +90,6 @@ $(document).ready(function(){initNavTree('classPNGImgWrite.html',''); initResiza
 </div>
 
 <div class="header">
-  <div class="summary">
-<a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="classPNGImgWrite-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">PNGImgWrite Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -101,99 +98,11 @@ $(document).ready(function(){initNavTree('classPNGImgWrite.html',''); initResiza
  <a href="classPNGImgWrite.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="PNGImgWrite_8h_source.html">PNGImgWrite.h</a>&gt;</code></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:a9a3428d480997e4e157c1b3a48dddacd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPNGImgWrite.html#a9a3428d480997e4e157c1b3a48dddacd">PNGImgWrite</a> (std::vector&lt; std::uint8_t &gt; rgbData, int width, int height, std::size_t stride, const char *filename)</td></tr>
-<tr class="separator:a9a3428d480997e4e157c1b3a48dddacd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4e4b4555e3d4881569f894eeba7909f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPNGImgWrite.html#a4e4b4555e3d4881569f894eeba7909f8">writePNG</a> ()</td></tr>
-<tr class="separator:a4e4b4555e3d4881569f894eeba7909f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Write RGB data to a PNG file. </p>
 <p>Class to write a vector of RGB values (as std::uint8_t objects) to a PNG file using the PNGwriter library </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a9a3428d480997e4e157c1b3a48dddacd" name="a9a3428d480997e4e157c1b3a48dddacd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a3428d480997e4e157c1b3a48dddacd">&#9670;&#160;</a></span>PNGImgWrite()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">PNGImgWrite::PNGImgWrite </td>
-          <td>(</td>
-          <td class="paramtype">std::vector&lt; std::uint8_t &gt;&#160;</td>
-          <td class="paramname"><em>rgbData</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>width</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>height</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::size_t&#160;</td>
-          <td class="paramname"><em>stride</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>filename</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Main constructor. Initialize new <a class="el" href="classPNGImgWrite.html" title="Write RGB data to a PNG file.">PNGImgWrite</a> object <br  />
-</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rgbData</td><td><code>std::vector&lt;std::uint8_t&gt;</code> Vector of RGB data that will be used to write to file </td></tr>
-    <tr><td class="paramname">width</td><td><code>int</code> Width of image </td></tr>
-    <tr><td class="paramname">height</td><td><code>int</code> Height of image </td></tr>
-    <tr><td class="paramname">stride</td><td><code>std::size_t</code> Stride that should be used when reading. This will be used to determine row seperation. </td></tr>
-    <tr><td class="paramname">filename</td><td><code>const</code> <code>char</code> <code>*</code> C-String object of what the file should be named </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="a4e4b4555e3d4881569f894eeba7909f8" name="a4e4b4555e3d4881569f894eeba7909f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e4b4555e3d4881569f894eeba7909f8">&#9670;&#160;</a></span>writePNG()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void PNGImgWrite::writePNG </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Empty constructor. Use to allow object definition, but no initialization. For initialization, use the constructor with values.</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="classPNGImgWrite.html#a9a3428d480997e4e157c1b3a48dddacd">PNGImgWrite(std::vector&lt;std::uint8_t&gt; rgbData, int width, int height, std::size_t stride, const char *filename)</a> Create the PNG image based on information contained in object </dd></dl>
-
-</div>
-</div>
-<hr/>The documentation for this class was generated from the following files:<ul>
+</div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>camera/<a class="el" href="PNGImgWrite_8h_source.html">PNGImgWrite.h</a></li>
-<li>camera/PNGImgWrite.cpp</li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['display_0',['Display',['../classdisplay_1_1Display.html',1,'display']]]
+  ['cameraconfig_0',['CameraConfig',['../classRPiCamera_1_1CameraConfig.html',1,'RPiCamera']]],
+  ['camerainitexception_1',['CameraInitException',['../classRPiCamera_1_1CameraInitException.html',1,'RPiCamera']]]
 ];
