@@ -5,7 +5,7 @@
 #include <vector>
 #include <pngwriter.h>
 
-PNGImgWrite::PNGImgWrite(std::vector<std::uint8_t> rgbData,
+RPiCamera::PNGImgWrite::PNGImgWrite(std::vector<std::uint8_t> rgbData,
                 int width,
                 int height,
                 std::size_t stride,
@@ -18,7 +18,7 @@ PNGImgWrite::PNGImgWrite(std::vector<std::uint8_t> rgbData,
             data = this->rgbData.data();
         }
 
-void PNGImgWrite::writePNG() {
+void RPiCamera::PNGImgWrite::writePNG() {
     std::size_t bytesAvailable = this->rgbData.size();
     
     // Use PNGwrite to write RGB info to PNG file

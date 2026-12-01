@@ -1,5 +1,5 @@
-#ifndef PNGIMGWRITE_H
-#define PNGIMGWRITE_H
+#ifndef RPICAMERA_PNGIMGWRITE_H
+#define RPICAMERA_PNGIMGWRITE_H
 
 #include <cstdint>
 #include <vector>
@@ -11,6 +11,9 @@
 Class to write a vector of RGB values (as std::uint8_t objects) to a PNG file
 using the PNGwriter library
  */
+
+namespace RPiCamera{
+
 class PNGImgWrite {
 private:
     std::vector<std::uint8_t> rgbData;
@@ -46,5 +49,7 @@ public:
     */
     void writePNG(); /**< Create the PNG image based on information contained in object */
 };
+
+}
 
 #endif
