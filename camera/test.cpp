@@ -3,6 +3,7 @@
 #include "CameraConfig.h"
 #include "RequestHandler/CameraInfo.h"
 #include "RequestHandler/RequestHandleException.h"
+#include "RequestHandler/StillFramePNG.h"
 #include <libcamera/libcamera.h>
 
 #include <memory>
@@ -34,7 +35,7 @@ int main(){
         // Configure
         RPiCamera::CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
         cam.makeConfiguration(config);
-        cam.setRequestHandler(std::make_shared<RPiCamera::RequestHandler::CameraInfo>());
+        cam.setRequestHandler(std::make_shared<RPiCamera::RequestHandler::StillFramePNG>("capture.png", true));
 
         cam.startCamera();
         std::this_thread::sleep_for(3000ms);
