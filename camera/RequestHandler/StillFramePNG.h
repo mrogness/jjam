@@ -106,7 +106,7 @@ public:
 
                 std::cout << std::endl;
 
-                std::cout << "Get file... ";
+                std::cout << "Get file... " << std::endl;
             }
 
             std::filesystem::path existingFile = canonicalize_file_name(filename);
