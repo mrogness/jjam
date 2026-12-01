@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rpicamera_0',['RPiCamera',['../classRPiCamera_1_1RPiCamera.html#a2b6b1b31ac7d4d45e5748d3a4e151f70',1,'RPiCamera::RPiCamera']]]
+  ['makeconfiguration_0',['makeConfiguration',['../classRPiCamera_1_1RPiCamera.html#a2ca1520d55b17705b3b7f815f2f180d3',1,'RPiCamera::RPiCamera']]]
 ];

@@ -123,9 +123,9 @@ Request Handlers</h1>
 Implementation Notes</h1>
 <h2><a class="anchor" id="autotoc_md5"></a>
 Exceptions</h2>
-<p>The classes in these namespaces will throw the <code>RPICamera::CameraInitException</code> (and rarely the <code>RPiCamera::RequestHandler::RequestHandleException</code>) without there being any <code>catch</code> statements along the way.</p>
+<p>The classes in these namespaces will throw the <code>RPICamera::CameraInitException</code> (and rarely the <code><a class="el" href="classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html">RPiCamera::RequestHandler::RequestHandleException</a></code>) without there being any <code>catch</code> statements along the way.</p>
 <p>Most <code>RPICamera::CameraInitException</code>s are thrown when client code failed to use the class in the right way (such as starting the camera before configurations have been made), though sometimes these may be used to report issues with libcamera.</p>
-<p>A <code>RPiCamera::RequestHandler::RequestHandleException</code> is only thrown if its pointer to the active camera becomes stale, which should not happen in regular use. (Though you may want to catch to avoid core dumps) </p>
+<p>A <code><a class="el" href="classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html">RPiCamera::RequestHandler::RequestHandleException</a></code> is only thrown if its pointer to the active camera becomes stale, which should not happen in regular use. (Though you may want to catch to avoid core dumps) </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

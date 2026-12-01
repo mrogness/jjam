@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pngimgwrite_0',['PNGImgWrite',['../classRPiCamera_1_1PNGImgWrite.html#abd4cd3f8b8c89ab9f57bb6c85eaf9240',1,'RPiCamera::PNGImgWrite']]]
+  ['isrunning_0',['isRunning',['../classRPiCamera_1_1RPiCamera.html#af823bd3398a527b2d431e3cce4794f4f',1,'RPiCamera::RPiCamera']]]
 ];

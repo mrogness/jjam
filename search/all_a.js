@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['writepng_0',['writePNG',['../classRPiCamera_1_1PNGImgWrite.html#afa5f9108e349a5f4376c8a3e66d0a9ab',1,'RPiCamera::PNGImgWrite']]]
+  ['requesthandleexception_0',['RequestHandleException',['../classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html#a5808f562e87b23130708e850b3492732',1,'RPiCamera::RequestHandler::RequestHandleException::RequestHandleException()'],['../classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html',1,'RPiCamera::RequestHandler::RequestHandleException']]],
+  ['rpicamera_1',['RPiCamera',['../classRPiCamera.html',1,'RPiCamera'],['../classRPiCamera_1_1RPiCamera.html#a2b6b1b31ac7d4d45e5748d3a4e151f70',1,'RPiCamera::RPiCamera::RPiCamera()'],['../classRPiCamera_1_1RPiCamera.html',1,'RPiCamera::RPiCamera']]]
 ];

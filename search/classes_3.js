@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['rpicamera_0',['RPiCamera',['../classRPiCamera.html',1,'RPiCamera'],['../classRPiCamera_1_1RPiCamera.html',1,'RPiCamera::RPiCamera']]]
+  ['empty_0',['Empty',['../classRPiCamera_1_1RequestHandler_1_1Empty.html',1,'RPiCamera::RequestHandler']]]
 ];
