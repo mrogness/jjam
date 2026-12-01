@@ -105,9 +105,15 @@ public:
                 }
 
                 std::cout << std::endl;
+
+                std::cout << "Get file... ";
             }
 
             std::filesystem::path existingFile = canonicalize_file_name(filename);
+
+            if(debug){
+                std::cout << "done. Handling buffer data" << std::endl;
+            }
             if(!picAssembled && metadata.sequence == 10){
                 const StreamConfiguration &cfg = bufferPair.first->configuration();
                 if(debug){
