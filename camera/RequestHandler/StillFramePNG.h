@@ -88,7 +88,6 @@ public:
         const std::map<const Stream *, FrameBuffer *> &buffers = request->buffers();
 
         // Iterate to access metadata and contents of buffers
-        bool picAssembled = false;
         for(auto bufferPair : buffers){
             FrameBuffer *buffer = bufferPair.second;
             const FrameMetadata &metadata = buffer->metadata();
@@ -114,7 +113,7 @@ public:
             if(debug){
                 std::cout << "...done. Handling buffer data" << std::endl;
             }
-            if(!picAssembled && metadata.sequence == 10){
+            if(metadata.sequence >= 10){
                 const StreamConfiguration &cfg = bufferPair.first->configuration();
                 if(debug){
                     std::cout << "Format: " << cfg.pixelFormat.toString()
@@ -214,8 +213,6 @@ public:
                     throw std::runtime_error("Error converting YUV to RGB");
                 }
                 
-                picAssembled = true;
-                
                 // Set imgWriter
                 //(rgbData, rgbData.size(), width, height, rgbStride, "capture.png");
                 auto writer = std::make_unique<PNGImgWrite>(std::move(rgbData), static_cast<int>(width), static_cast<int>(height), rgbStride, filename);
@@ -226,6 +223,13 @@ public:
                 return;
             }
         }
+
+        if(!camera.lock()){
+            throw RequestHandleException("Camera vanished before requests could requeue!", 10);
+        }
+        // Reuse buffers and request
+        request->reuse(libcamera::Request::ReuseBuffers);
+        camera.lock()->queueRequest(request);
     }
 
     void end() override {
