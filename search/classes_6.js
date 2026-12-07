@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['stillframepng_0',['StillFramePNG',['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html',1,'RPiCamera::RequestHandler']]]
+  ['loopservices_0',['LoopServices',['../structhardware_1_1LoopServices.html',1,'hardware']]]
 ];

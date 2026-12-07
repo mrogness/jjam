@@ -1,4 +1,10 @@
 var searchData=
 [
-  ['end_0',['end',['../classRPiCamera_1_1RequestHandler_1_1CameraInfo.html#a5676364573d7b390ad10b1572dca248d',1,'RPiCamera::RequestHandler::CameraInfo::end()'],['../classRPiCamera_1_1RequestHandler_1_1Empty.html#ac59a663d282bbe5ef5668c5a16b7e694',1,'RPiCamera::RequestHandler::Empty::end()'],['../classRPiCamera_1_1RequestHandler_1_1AbstractRequestHandler.html#ab5c769adad4854d5174bf7bebf39b565',1,'RPiCamera::RequestHandler::AbstractRequestHandler::end()'],['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html#aa9d82189df3bc64307f173a69048331b',1,'RPiCamera::RequestHandler::StillFramePNG::end()']]]
+  ['cameraconfig_0',['CameraConfig',['../classRPiCamera_1_1CameraConfig.html#a59ec3005ca92436f0eee3fe8b0fed024',1,'RPiCamera::CameraConfig::CameraConfig()=default'],['../classRPiCamera_1_1CameraConfig.html#aa528ef87a44bcba610065df73e77c534',1,'RPiCamera::CameraConfig::CameraConfig(std::shared_ptr&lt; libcamera::Camera &gt; camera, libcamera::StreamRole role)']]],
+  ['camerainitexception_1',['CameraInitException',['../classRPiCamera_1_1CameraInitException.html#a870c19254d102f69c1799626421ddcf0',1,'RPiCamera::CameraInitException']]],
+  ['camerasequal_2',['camerasEqual',['../classRPiCamera_1_1CameraConfig.html#a2b4cc92a794605c10b49bed7d3e40196',1,'RPiCamera::CameraConfig']]],
+  ['close_3',['close',['../classRPiCamera_1_1CameraConfig.html#aa11fad0c427e99113b827de217af13f1',1,'RPiCamera::CameraConfig::close()'],['../classRPiCamera_1_1RPiCamera.html#a0769cc6077ea4c91920701bb9ba9c30a',1,'RPiCamera::RPiCamera::close()']]],
+  ['commandinput_4',['CommandInput',['../classhardware_1_1CommandInput.html#a1c736105cf4e58654690456cb5d76340',1,'hardware::CommandInput']]],
+  ['commands_5',['commands',['../classhardware_1_1GpioButtons.html#adec1eb304ec31d52b0e2ceb6de7d6f6b',1,'hardware::GpioButtons']]],
+  ['createconfig_6',['createConfig',['../classRPiCamera_1_1RPiCamera.html#a1fc96a2350a2c74549631b9d379e2bcc',1,'RPiCamera::RPiCamera']]]
 ];

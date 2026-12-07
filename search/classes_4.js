@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pngimgwrite_0',['PNGImgWrite',['../classPNGImgWrite.html',1,'PNGImgWrite'],['../classRPiCamera_1_1PNGImgWrite.html',1,'RPiCamera::PNGImgWrite']]]
+  ['empty_0',['Empty',['../classRPiCamera_1_1RequestHandler_1_1Empty.html',1,'RPiCamera::RequestHandler']]]
 ];

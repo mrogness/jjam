@@ -93,48 +93,57 @@ $(document).ready(function(){initNavTree('display_8h_source.html',''); initResiz
   <div class="headertitle"><div class="title">display.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">// High level interface for managing the display component of the hardware system.</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span>display {</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classdisplay_1_1Display.html">    9</a></span><span class="keyword">class </span><a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> {</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>  <span class="keywordtype">bool</span> display_initialized;</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>  std::string display_name;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>  <span class="keywordtype">int</span> width;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>  <span class="keywordtype">int</span> height;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>  std::vector&lt;std::uint16_t&gt; frame_buffer;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keywordtype">bool</span> initialize_spi_display();</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <span class="keywordtype">void</span> shutdown_spi_display();</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordtype">void</span> flush();</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keywordtype">void</span> render_status_screen(<span class="keyword">const</span> std::string &amp;status_text, std::uint16_t bg,</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>                            std::uint16_t fg);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a>(std::string display_name, <span class="keywordtype">bool</span> initialized);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">~Display</a>();</div>
+<a href="display_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span>display {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classdisplay_1_1Display.html">   17</a></span><span class="keyword">class </span><a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordtype">bool</span> display_initialized; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  std::string display_name; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="keywordtype">int</span> width;                </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keywordtype">int</span> height;               </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  std::vector&lt;std::uint16_t&gt; frame_buffer; </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  std::array&lt;std::string, 4&gt; actions_{<span class="stringliteral">&quot;o&quot;</span>, <span class="stringliteral">&quot;b&quot;</span>, <span class="stringliteral">&quot;n&quot;</span>,</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>                                      <span class="stringliteral">&quot;l&quot;</span>}; </div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> &amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> &amp;operator=(<span class="keyword">const</span> <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> &amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keywordtype">void</span> show_status(<span class="keyword">const</span> std::string &amp;text);</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>  std::string show_tts_status();</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  std::string show_ocr_status();</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  std::string show_preview_feed();</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>} <span class="comment">// namespace display</span></div>
-<div class="ttc" id="aclassdisplay_1_1Display_html"><div class="ttname"><a href="classdisplay_1_1Display.html">display::Display</a></div><div class="ttdef"><b>Definition:</b> display.h:9</div></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  <span class="keywordtype">bool</span> initialize_spi_display();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="keywordtype">void</span> shutdown_spi_display();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keywordtype">void</span> flush();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>  <span class="keywordtype">void</span> render_status_screen(<span class="keyword">const</span> std::string &amp;status_text);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a>(std::string display_name, <span class="keywordtype">bool</span> initialized);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <a class="code hl_function" href="classdisplay_1_1Display.html#a4a3f64d6737657969ded009c5ab5b6e1">~Display</a>();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a>(<span class="keyword">const</span> <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> &amp;operator=(<span class="keyword">const</span> <a class="code hl_class" href="classdisplay_1_1Display.html">Display</a> &amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>  <span class="keywordtype">int</span> <a class="code hl_function" href="classdisplay_1_1Display.html#a910a6dfee3dfcb1c76f7db7b18dd0bd4">gpio_handle</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classdisplay_1_1Display.html#a6efc19f68487b5f6bc2ba58e6e971d95">set_button_actions</a>(<span class="keyword">const</span> std::array&lt;std::string, 4&gt; &amp;actions);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classdisplay_1_1Display.html#a137e44f0ec42f4a26d0bfba5c4c2bb17">show_status</a>(<span class="keyword">const</span> std::string &amp;text);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  std::string <a class="code hl_function" href="classdisplay_1_1Display.html#ab2bc12520ae1397317ddf5feec1ab6c7">show_tts_status</a>();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>  std::string <a class="code hl_function" href="classdisplay_1_1Display.html#a9c1247d08ea1c252336ba9cd3bd8805e">show_ocr_status</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  std::string <a class="code hl_function" href="classdisplay_1_1Display.html#abad0a304552b337d40195dfb42909b8c">show_preview_feed</a>();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>};</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>} <span class="comment">// namespace display</span></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html"><div class="ttname"><a href="classdisplay_1_1Display.html">display::Display</a></div><div class="ttdoc">Single-owner Waveshare 2-inch LCD with bounded, wrapped status cards.</div><div class="ttdef"><b>Definition:</b> display.h:17</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_a137e44f0ec42f4a26d0bfba5c4c2bb17"><div class="ttname"><a href="classdisplay_1_1Display.html#a137e44f0ec42f4a26d0bfba5c4c2bb17">display::Display::show_status</a></div><div class="ttdeci">void show_status(const std::string &amp;text)</div><div class="ttdoc">Log and draw one status; unsupported glyphs are replaced safely.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:238</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_a4a3f64d6737657969ded009c5ab5b6e1"><div class="ttname"><a href="classdisplay_1_1Display.html#a4a3f64d6737657969ded009c5ab5b6e1">display::Display::~Display</a></div><div class="ttdeci">~Display()</div><div class="ttdoc">Shut down the initialized display.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:124</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_a6efc19f68487b5f6bc2ba58e6e971d95"><div class="ttname"><a href="classdisplay_1_1Display.html#a6efc19f68487b5f6bc2ba58e6e971d95">display::Display::set_button_actions</a></div><div class="ttdeci">void set_button_actions(const std::array&lt; std::string, 4 &gt; &amp;actions)</div><div class="ttdoc">Set footer hints in top, left, right, bottom order.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:156</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_a910a6dfee3dfcb1c76f7db7b18dd0bd4"><div class="ttname"><a href="classdisplay_1_1Display.html#a910a6dfee3dfcb1c76f7db7b18dd0bd4">display::Display::gpio_handle</a></div><div class="ttdeci">int gpio_handle() const</div><div class="ttdoc">Borrow the vendor GPIO handle for the external-button HAL.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:148</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_a9c1247d08ea1c252336ba9cd3bd8805e"><div class="ttname"><a href="classdisplay_1_1Display.html#a9c1247d08ea1c252336ba9cd3bd8805e">display::Display::show_ocr_status</a></div><div class="ttdeci">std::string show_ocr_status()</div><div class="ttdoc">Show the OCR-ready card; return a diagnostic description.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:248</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_ab2bc12520ae1397317ddf5feec1ab6c7"><div class="ttname"><a href="classdisplay_1_1Display.html#ab2bc12520ae1397317ddf5feec1ab6c7">display::Display::show_tts_status</a></div><div class="ttdeci">std::string show_tts_status()</div><div class="ttdoc">Show the speech-ready card; return a diagnostic description.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:243</div></div>
+<div class="ttc" id="aclassdisplay_1_1Display_html_abad0a304552b337d40195dfb42909b8c"><div class="ttname"><a href="classdisplay_1_1Display.html#abad0a304552b337d40195dfb42909b8c">display::Display::show_preview_feed</a></div><div class="ttdeci">std::string show_preview_feed()</div><div class="ttdoc">Explain that the existing camera API has no live preview feed.</div><div class="ttdef"><b>Definition:</b> DisplayWaveshare.cpp:253</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="dir_e4fd3481c5e8112931e161ebbc5af0ff.html">display</a></li><li class="navelem"><b>display.h</b></li>
+    <li class="navelem"><a class="el" href="dir_e4fd3481c5e8112931e161ebbc5af0ff.html">display</a></li><li class="navelem"><a class="el" href="display_8h.html">display.h</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>

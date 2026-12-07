@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['getavailablecameras_0',['getAvailableCameras',['../classRPiCamera_1_1RPiCamera.html#a788f83292dde3c8002c869ffa00cdc7f',1,'RPiCamera::RPiCamera']]],
-  ['getconfiguration_1',['getConfiguration',['../classRPiCamera_1_1CameraConfig.html#a0c8d895bc55101a56d5ef85a99804281',1,'RPiCamera::CameraConfig']]],
-  ['getinit_2',['getInit',['../classRPiCamera_1_1CameraConfig.html#a2a529d9f25865b639b58ee07780054b9',1,'RPiCamera::CameraConfig']]],
-  ['getstreamconfig_3',['getStreamConfig',['../classRPiCamera_1_1CameraConfig.html#ac3f372ebfad745dd2daaedc744fc6cff',1,'RPiCamera::CameraConfig']]]
+  ['finish_0',['finish',['../classRPiCamera_1_1RequestHandler_1_1CameraInfo.html#afc9b8ebcf3641118431a456b7aa09479',1,'RPiCamera::RequestHandler::CameraInfo::finish()'],['../classRPiCamera_1_1RequestHandler_1_1Empty.html#a386f0d28e78ff4ee134fb42f5b19e8c5',1,'RPiCamera::RequestHandler::Empty::finish()'],['../classRPiCamera_1_1RequestHandler_1_1AbstractRequestHandler.html#ad9ed1901177edb616d597aac54739866',1,'RPiCamera::RequestHandler::AbstractRequestHandler::finish()'],['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html#ad5e6ad206ce4e7c6f51a20e956ff0ef6',1,'RPiCamera::RequestHandler::StillFramePNG::finish()']]],
+  ['fulfillrequest_1',['fulfillRequest',['../classRPiCamera_1_1RequestHandler_1_1CameraInfo.html#a6bb9963fab422d728ef7307156f6846a',1,'RPiCamera::RequestHandler::CameraInfo::fulfillRequest()'],['../classRPiCamera_1_1RequestHandler_1_1Empty.html#a7c52b1f927491c7662e3db747afb4541',1,'RPiCamera::RequestHandler::Empty::fulfillRequest()'],['../classRPiCamera_1_1RequestHandler_1_1AbstractRequestHandler.html#a26e2a8d1b944e5aef072eb27dc539333',1,'RPiCamera::RequestHandler::AbstractRequestHandler::fulfillRequest()']]]
 ];

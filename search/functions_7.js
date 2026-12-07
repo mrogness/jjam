@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['requesthandleexception_0',['RequestHandleException',['../classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html#a5808f562e87b23130708e850b3492732',1,'RPiCamera::RequestHandler::RequestHandleException']]],
-  ['rpicamera_1',['RPiCamera',['../classRPiCamera_1_1RPiCamera.html#a2b6b1b31ac7d4d45e5748d3a4e151f70',1,'RPiCamera::RPiCamera']]]
+  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
+  ['makeconfiguration_1',['makeConfiguration',['../classRPiCamera_1_1RPiCamera.html#a2ca1520d55b17705b3b7f815f2f180d3',1,'RPiCamera::RPiCamera']]]
 ];

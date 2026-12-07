@@ -1,7 +1,13 @@
 var annotated_dup =
 [
     [ "display", null, [
-      [ "Display", "classdisplay_1_1Display.html", null ]
+      [ "Display", "classdisplay_1_1Display.html", "classdisplay_1_1Display" ]
+    ] ],
+    [ "hardware", null, [
+      [ "ButtonInput", "classhardware_1_1ButtonInput.html", "classhardware_1_1ButtonInput" ],
+      [ "CommandInput", "classhardware_1_1CommandInput.html", "classhardware_1_1CommandInput" ],
+      [ "GpioButtons", "classhardware_1_1GpioButtons.html", "classhardware_1_1GpioButtons" ],
+      [ "LoopServices", "structhardware_1_1LoopServices.html", "structhardware_1_1LoopServices" ]
     ] ],
     [ "RPiCamera", null, [
       [ "RequestHandler", null, [

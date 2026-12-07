@@ -96,34 +96,186 @@ $(document).ready(function(){initNavTree('classdisplay_1_1Display.html',''); ini
   <div class="headertitle"><div class="title">display::Display Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Single-owner Waveshare 2-inch LCD with bounded, wrapped status cards.  
+ <a href="classdisplay_1_1Display.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="display_8h_source.html">display.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:adea7091e6d8adae7f0e5507aaaf518d1"><td class="memItemLeft" align="right" valign="top"><a id="adea7091e6d8adae7f0e5507aaaf518d1" name="adea7091e6d8adae7f0e5507aaaf518d1"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Display</b> (std::string display_name, bool initialized)</td></tr>
+<tr class="memitem:adea7091e6d8adae7f0e5507aaaf518d1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdisplay_1_1Display.html#adea7091e6d8adae7f0e5507aaaf518d1">Display</a> (std::string display_name, bool initialized)</td></tr>
+<tr class="memdesc:adea7091e6d8adae7f0e5507aaaf518d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a display, optionally initializing its hardware.  <br /></td></tr>
 <tr class="separator:adea7091e6d8adae7f0e5507aaaf518d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a3f64d6737657969ded009c5ab5b6e1"><td class="memItemLeft" align="right" valign="top"><a id="a4a3f64d6737657969ded009c5ab5b6e1" name="a4a3f64d6737657969ded009c5ab5b6e1"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>~Display</b> ()</td></tr>
+<tr class="memdesc:a4a3f64d6737657969ded009c5ab5b6e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shut down the initialized display. <br /></td></tr>
+<tr class="separator:a4a3f64d6737657969ded009c5ab5b6e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af02dd8474323ee2a45de73e10e690a6a"><td class="memItemLeft" align="right" valign="top"><a id="af02dd8474323ee2a45de73e10e690a6a" name="af02dd8474323ee2a45de73e10e690a6a"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>Display</b> (const <a class="el" href="classdisplay_1_1Display.html">Display</a> &amp;)=delete</td></tr>
 <tr class="separator:af02dd8474323ee2a45de73e10e690a6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0551938c8ef0655742138c7b2043c18"><td class="memItemLeft" align="right" valign="top"><a id="ad0551938c8ef0655742138c7b2043c18" name="ad0551938c8ef0655742138c7b2043c18"></a>
 <a class="el" href="classdisplay_1_1Display.html">Display</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classdisplay_1_1Display.html">Display</a> &amp;)=delete</td></tr>
 <tr class="separator:ad0551938c8ef0655742138c7b2043c18"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a137e44f0ec42f4a26d0bfba5c4c2bb17"><td class="memItemLeft" align="right" valign="top"><a id="a137e44f0ec42f4a26d0bfba5c4c2bb17" name="a137e44f0ec42f4a26d0bfba5c4c2bb17"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>show_status</b> (const std::string &amp;text)</td></tr>
+<tr class="memitem:a910a6dfee3dfcb1c76f7db7b18dd0bd4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdisplay_1_1Display.html#a910a6dfee3dfcb1c76f7db7b18dd0bd4">gpio_handle</a> () const</td></tr>
+<tr class="memdesc:a910a6dfee3dfcb1c76f7db7b18dd0bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the vendor GPIO handle for the external-button HAL.  <br /></td></tr>
+<tr class="separator:a910a6dfee3dfcb1c76f7db7b18dd0bd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6efc19f68487b5f6bc2ba58e6e971d95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdisplay_1_1Display.html#a6efc19f68487b5f6bc2ba58e6e971d95">set_button_actions</a> (const std::array&lt; std::string, 4 &gt; &amp;actions)</td></tr>
+<tr class="memdesc:a6efc19f68487b5f6bc2ba58e6e971d95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set footer hints in top, left, right, bottom order.  <br /></td></tr>
+<tr class="separator:a6efc19f68487b5f6bc2ba58e6e971d95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a137e44f0ec42f4a26d0bfba5c4c2bb17"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdisplay_1_1Display.html#a137e44f0ec42f4a26d0bfba5c4c2bb17">show_status</a> (const std::string &amp;text)</td></tr>
+<tr class="memdesc:a137e44f0ec42f4a26d0bfba5c4c2bb17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log and draw one status; unsupported glyphs are replaced safely.  <br /></td></tr>
 <tr class="separator:a137e44f0ec42f4a26d0bfba5c4c2bb17"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab2bc12520ae1397317ddf5feec1ab6c7"><td class="memItemLeft" align="right" valign="top"><a id="ab2bc12520ae1397317ddf5feec1ab6c7" name="ab2bc12520ae1397317ddf5feec1ab6c7"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>show_tts_status</b> ()</td></tr>
+<tr class="memdesc:ab2bc12520ae1397317ddf5feec1ab6c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the speech-ready card; return a diagnostic description. <br /></td></tr>
 <tr class="separator:ab2bc12520ae1397317ddf5feec1ab6c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9c1247d08ea1c252336ba9cd3bd8805e"><td class="memItemLeft" align="right" valign="top"><a id="a9c1247d08ea1c252336ba9cd3bd8805e" name="a9c1247d08ea1c252336ba9cd3bd8805e"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>show_ocr_status</b> ()</td></tr>
+<tr class="memdesc:a9c1247d08ea1c252336ba9cd3bd8805e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the OCR-ready card; return a diagnostic description. <br /></td></tr>
 <tr class="separator:a9c1247d08ea1c252336ba9cd3bd8805e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abad0a304552b337d40195dfb42909b8c"><td class="memItemLeft" align="right" valign="top"><a id="abad0a304552b337d40195dfb42909b8c" name="abad0a304552b337d40195dfb42909b8c"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>show_preview_feed</b> ()</td></tr>
+<tr class="memitem:abad0a304552b337d40195dfb42909b8c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classdisplay_1_1Display.html#abad0a304552b337d40195dfb42909b8c">show_preview_feed</a> ()</td></tr>
+<tr class="memdesc:abad0a304552b337d40195dfb42909b8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explain that the existing camera API has no live preview feed.  <br /></td></tr>
 <tr class="separator:abad0a304552b337d40195dfb42909b8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Single-owner Waveshare 2-inch LCD with bounded, wrapped status cards. </p>
+<p>Uses a 320 by 240 logical canvas at ROTATE_270 on the 240 by 320 panel. Calls must run on the hardware-loop thread: the vendor painter has global state. Disabled/failed displays retain console output and skip drawing. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="adea7091e6d8adae7f0e5507aaaf518d1" name="adea7091e6d8adae7f0e5507aaaf518d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adea7091e6d8adae7f0e5507aaaf518d1">&#9670;&#160;</a></span>Display()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">display::Display::Display </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>display_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>initialized</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a display, optionally initializing its hardware. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">display_name</td><td>Label for diagnostics. </td></tr>
+    <tr><td class="paramname">initialized</td><td>Whether hardware initialization should be attempted. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a910a6dfee3dfcb1c76f7db7b18dd0bd4" name="a910a6dfee3dfcb1c76f7db7b18dd0bd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a910a6dfee3dfcb1c76f7db7b18dd0bd4">&#9670;&#160;</a></span>gpio_handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int display::Display::gpio_handle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow the vendor GPIO handle for the external-button HAL. </p>
+<dl class="section return"><dt>Returns</dt><dd>Initialized lgpio handle, or -1 when unavailable.</dd></dl>
+<p>The caller must not close this handle. The button HAL may reclaim keypad input lines on it, but must never change the LCD/SPI output pins. </p>
+
+</div>
+</div>
+<a id="a6efc19f68487b5f6bc2ba58e6e971d95" name="a6efc19f68487b5f6bc2ba58e6e971d95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6efc19f68487b5f6bc2ba58e6e971d95">&#9670;&#160;</a></span>set_button_actions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display::Display::set_button_actions </td>
+          <td>(</td>
+          <td class="paramtype">const std::array&lt; std::string, 4 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>actions</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set footer hints in top, left, right, bottom order. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actions</td><td>Command letters configured for the physical switches. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abad0a304552b337d40195dfb42909b8c" name="abad0a304552b337d40195dfb42909b8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abad0a304552b337d40195dfb42909b8c">&#9670;&#160;</a></span>show_preview_feed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string display::Display::show_preview_feed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Explain that the existing camera API has no live preview feed. </p>
+<dl class="section return"><dt>Returns</dt><dd>An availability message. No capture or camera stream is started. Later will be used for the preview / viewfinder function. </dd></dl>
+
+</div>
+</div>
+<a id="a137e44f0ec42f4a26d0bfba5c4c2bb17" name="a137e44f0ec42f4a26d0bfba5c4c2bb17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a137e44f0ec42f4a26d0bfba5c4c2bb17">&#9670;&#160;</a></span>show_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void display::Display::show_status </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Log and draw one status; unsupported glyphs are replaced safely. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>Status text, wrapped and ellipsized to fit the card. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>display/<a class="el" href="display_8h_source.html">display.h</a></li>
-<li>display/DisplayWaveshare.cpp</li>
+<li>display/<a class="el" href="DisplayWaveshare_8cpp.html">DisplayWaveshare.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['empty_0',['Empty',['../classRPiCamera_1_1RequestHandler_1_1Empty.html',1,'RPiCamera::RequestHandler']]],
-  ['end_1',['end',['../classRPiCamera_1_1RequestHandler_1_1CameraInfo.html#a5676364573d7b390ad10b1572dca248d',1,'RPiCamera::RequestHandler::CameraInfo::end()'],['../classRPiCamera_1_1RequestHandler_1_1Empty.html#ac59a663d282bbe5ef5668c5a16b7e694',1,'RPiCamera::RequestHandler::Empty::end()'],['../classRPiCamera_1_1RequestHandler_1_1AbstractRequestHandler.html#ab5c769adad4854d5174bf7bebf39b565',1,'RPiCamera::RequestHandler::AbstractRequestHandler::end()'],['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html#aa9d82189df3bc64307f173a69048331b',1,'RPiCamera::RequestHandler::StillFramePNG::end()']]]
+  ['display_0',['Display',['../classdisplay_1_1Display.html#adea7091e6d8adae7f0e5507aaaf518d1',1,'display::Display::Display()'],['../classdisplay_1_1Display.html',1,'display::Display']]],
+  ['display_2eh_1',['display.h',['../display_8h.html',1,'']]],
+  ['displaywaveshare_2ecpp_2',['DisplayWaveshare.cpp',['../DisplayWaveshare_8cpp.html',1,'']]]
 ];
