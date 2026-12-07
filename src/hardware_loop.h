@@ -17,20 +17,25 @@ namespace hardware {
 using Audio = std::vector<tts::SentenceAudio>;
 
 /** @brief Device adapters supplied by main.cpp or hardware-free tests.
- * @details All callbacks must be supplied. Capture, recognition and synthesis
- * run synchronously. Inputs are serviced while idle and during playback.
+ * @details All callback functions must be supplied. Capture, recognition and
+ * synthesis run synchronously. This meanst that inputs are serviced while idle
+ * and during playback.
  */
 struct LoopServices {
-  /// A command or nullopt; negative timeout waits indefinitely. EOF policy belongs to the adapter.
+  /// A command or nullopt; negative timeout waits indefinitely. EOF policy
+  /// belongs to the adapter.
   std::function<std::optional<std::string>(int timeoutMs)> readCommand;
-  std::function<bool()> capture; ///< Capture a new page; false means failure.
+  std::function<bool()> capture;   ///< Capture a new page; false means failure.
   std::function<bool()> recognize; ///< Recognize the captured page.
-  std::function<Audio(const tts::SentenceReadyCallback &)> synthesize; ///< Produce sentence audio.
-  std::function<void(const std::filesystem::path &)> startPlayback; ///< Start one sentence.
+  std::function<Audio(const tts::SentenceReadyCallback &)>
+      synthesize; ///< Produce sentence audio.
+  std::function<void(const std::filesystem::path &)>
+      startPlayback;                      ///< Start one sentence.
   std::function<bool()> playbackFinished; ///< Query the current player.
   /// Must not throw; called once for every successfully started player.
   std::function<void()> stopPlayback;
-  std::function<void(const std::string &)> showStatus; ///< Log/render loop state.
+  std::function<void(const std::string &)>
+      showStatus;                    ///< Log/render loop state.
   std::function<void()> showPreview; ///< Show live-preview availability.
 };
 
@@ -46,8 +51,9 @@ struct LoopServices {
  * header pins 29/31/37/36. Each switch closes to ground.
  * Set JJAM_BUTTON_PINS=5,6,26,16 to change pins, or
  * JJAM_BUTTON_ACTIONS=o,b,n,l to swap actions without moving wires.
- * Set JJAM_BUTTONS=0 for keyboard-only operation. Pull-ups and debounce are
- * supplied by the HAL; the LCD's keypad input claims are transferred before use.
+ * Set JJAM_BUTTONS=0 for keyboard-only operation. Pin pull-ups and button
+ * debounce are supplied by the HAL. The issue of the LCD's third party code
+ * claiming these pins for keypad input claims are handled before use.
  * @throws std::exception For idle input or display adapter failures.
  */
 void runHardwareLoop(LoopServices &services, std::ostream &out,

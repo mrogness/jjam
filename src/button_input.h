@@ -14,7 +14,8 @@ namespace hardware {
 /** @brief BCM pins in capture/stop, previous, next, replay/restart order.
  * @details Defaults match physical header pins 29, 31, 37 and 36.
  * Connect each normally-open switch between its GPIO and ground. The backend
- * enables a 3.3 V pull-up; never connect a button input to 5 V.
+ * enables a 3.3 V pull-up, apparantly we should never connect a button input to
+ * 5 V.
  */
 using ButtonPins = std::array<int, 4>;
 
@@ -23,12 +24,14 @@ using ButtonPins = std::array<int, 4>;
  * stability. Held switches never repeat. A switch held at startup must first be
  * released. Capture/OCR/TTS are synchronous, so presses during those operations
  * are not queued. Simultaneous presses use capture, previous, next, replay
- * priority (physical top, left, right, bottom) and consume the other presses to avoid delayed actions.
+ * priority (physical top, left, right, bottom) and consume the other presses to
+ * avoid delayed actions.
  */
 class ButtonInput {
 public:
   using Clock = std::chrono::steady_clock; ///< Monotonic debounce clock.
-  using ReadLevel = std::function<bool(int)>; ///< true = high/released; may throw.
+  using ReadLevel =
+      std::function<bool(int)>; ///< true = high/released; may throw.
   /** @brief Initialize debounce state from the current physical levels.
    * @param pins BCM GPIO assignments in action order.
    * @param readLevel HAL callback that reads one GPIO level.
@@ -40,9 +43,11 @@ public:
               Clock::time_point now = Clock::now());
   /** @brief Sample all switches and consume any newly debounced presses.
    * @param now Current monotonic time.
-   * @return The configured command for one press; nullopt if none became stable.
+   * @return The configured command for one press; nullopt if none became
+   * stable.
    */
   std::optional<std::string> poll(Clock::time_point now = Clock::now());
+
 private:
   struct State {
     bool rawHigh;

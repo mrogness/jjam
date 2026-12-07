@@ -13,7 +13,7 @@ namespace hardware {
 class CommandInput {
 public:
   /** @brief Borrow the optional button HAL and keyboard descriptor.
-   * @param buttons Button sampler, or nullptr for keyboard-only mode.
+   * @param buttons Button sampler, or pass nullptr for keyboard-only mode (such as for remote testing).
    * @param keyboardFd Readable descriptor; -1 disables keyboard input.
    */
   explicit CommandInput(ButtonInput *buttons, int keyboardFd = 0);
