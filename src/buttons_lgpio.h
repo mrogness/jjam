@@ -37,7 +37,7 @@ public:
   bool readHigh(int pin) const;
 
 private:
-  ButtonPins pins_{5, 6, 26, 16};
+  ButtonPins pins_{26, 6, 5, 16};
   std::array<std::string, 4> commands_{"o", "b", "n", "l"};
   bool ownsHandle_ = false;
   int handle_ = -1;
