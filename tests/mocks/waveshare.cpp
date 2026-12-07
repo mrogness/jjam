@@ -18,6 +18,10 @@ void Paint_NewImage(UWORD *image, UWORD width, UWORD height, UWORD rotation,
 void Paint_SetRotate(UWORD rotation) { display::test::waveshare->rotate(rotation); }
 void Paint_SelectImage(UWORD *image) { display::test::waveshare->selectImage(image); }
 void Paint_Clear(UWORD color) { display::test::waveshare->clear(color); }
+void Paint_DrawRectangle(UWORD x, UWORD y, UWORD right, UWORD bottom,
+                          UWORD color, DOT_PIXEL width, DRAW_FILL fill) {
+  display::test::waveshare->drawRectangle(x, y, right, bottom, color, width, fill);
+}
 void Paint_DrawString_EN(UWORD x, UWORD y, const char *text, sFONT *font,
                          UWORD foreground, UWORD background) {
   display::test::waveshare->drawText(x, y, text, font, foreground, background);
