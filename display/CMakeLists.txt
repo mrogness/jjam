@@ -20,6 +20,7 @@ if(JJAM_BUILD_APP)
     "${WAVESHARE_C_ROOT}/lib/GUI/GUI_Paint.c"
     "${WAVESHARE_C_ROOT}/lib/GUI/GUI_BMP.c"
     "${WAVESHARE_C_ROOT}/lib/Fonts/font20.c"
+    "${WAVESHARE_C_ROOT}/lib/Fonts/font12.c"
   )
   target_compile_definitions(display PRIVATE USE_DEV_LIB)
   target_link_libraries(display PRIVATE waveshare_headers

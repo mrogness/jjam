@@ -23,6 +23,8 @@ public:
   MOCK_METHOD(void, rotate, (UWORD));
   MOCK_METHOD(void, selectImage, (UWORD *));
   MOCK_METHOD(void, clear, (UWORD));
+  MOCK_METHOD(void, drawRectangle,
+              (UWORD, UWORD, UWORD, UWORD, UWORD, DOT_PIXEL, DRAW_FILL));
   MOCK_METHOD(void, drawText,
               (UWORD, UWORD, const char *, sFONT *, UWORD, UWORD));
 };

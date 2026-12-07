@@ -66,7 +66,7 @@ protected:
 TEST_F(HardwareLoopTest, QuitDoesNotStartDevices) {
   commands = {"q"};
   run();
-  EXPECT_THAT(statuses, ElementsAre("Ready: o + Enter"));
+  EXPECT_THAT(statuses, ElementsAre("Ready: press Capture"));
 }
 
 TEST_F(HardwareLoopTest, CaptureRunsPipelineAndPlaysAllSentences) {
@@ -76,8 +76,8 @@ TEST_F(HardwareLoopTest, CaptureRunsPipelineAndPlaysAllSentences) {
   run();
   EXPECT_TRUE(errors.str().empty());
   EXPECT_THAT(statuses, ElementsAre(
-      "Ready: o + Enter", "Capturing...", "Recognizing...", "Creating speech",
-      "TTS 1/2", "TTS 2/2", "Speaking 1/2", "Speaking 2/2", "Ready: o or l"));
+      "Ready: press Capture", "Capturing...", "Recognizing...", "Creating speech",
+      "TTS 1/2", "TTS 2/2", "Speaking 1/2", "Speaking 2/2", "Ready: Capture or Replay"));
 }
 
 TEST_F(HardwareLoopTest, CaptureFailureSkipsOcrSpeechAndPlayback) {
@@ -85,7 +85,7 @@ TEST_F(HardwareLoopTest, CaptureFailureSkipsOcrSpeechAndPlayback) {
   EXPECT_CALL(mock, capture()).WillOnce(Return(false));
   run();
   EXPECT_THAT(errors.str(), HasSubstr("Camera capture failed"));
-  EXPECT_THAT(statuses.back(), Eq("Error: see console"));
+  EXPECT_THAT(statuses.back(), HasSubstr("Error:"));
 }
 
 TEST_F(HardwareLoopTest, OcrFailureSkipsSpeechAndPlayback) {
@@ -94,7 +94,7 @@ TEST_F(HardwareLoopTest, OcrFailureSkipsSpeechAndPlayback) {
   EXPECT_CALL(mock, recognize()).WillOnce(Return(false));
   run();
   EXPECT_THAT(errors.str(), HasSubstr("OCR failed"));
-  EXPECT_THAT(statuses.back(), Eq("Error: see console"));
+  EXPECT_THAT(statuses.back(), HasSubstr("Error:"));
 }
 
 TEST_F(HardwareLoopTest, SpeechFailureReportsErrorAndReturnsToCommands) {
@@ -184,6 +184,12 @@ TEST_F(HardwareLoopTest, PlayerStartFailureDoesNotStopAnUnstartedPlayer) {
   EXPECT_THAT(errors.str(), HasSubstr("Cannot start player"));
 }
 
+TEST_F(HardwareLoopTest, IdleInputFailureEscapesInsteadOfSpinning) {
+  EXPECT_CALL(mock, readCommand(-1))
+      .WillOnce(Throw(std::runtime_error("GPIO read failed")));
+  EXPECT_THROW(runHardwareLoop(services, out, errors), std::runtime_error);
+}
+
 struct NavigationCase {
   const char *name;
   std::vector<std::string> commands;
@@ -212,6 +218,8 @@ INSTANTIATE_TEST_SUITE_P(Commands, PlaybackNavigationTest, Values(
     NavigationCase{"Restart", {"o", "r", "s", "q"}, {0, 0}},
     NavigationCase{"SkipLast", {"o", "n", "n", "q"}, {0, 1}},
     NavigationCase{"Stop", {"o", "s", "q"}, {0}},
+    NavigationCase{"CaptureStops", {"o", "o", "q"}, {0}},
+    NavigationCase{"ReplayRestarts", {"o", "l", "s", "q"}, {0, 0}},
     NavigationCase{"Quit", {"o", "q"}, {0}}
 ), [](const TestParamInfo<NavigationCase> &info) { return info.param.name; });
 

@@ -28,6 +28,24 @@ target_link_libraries(hardware_loop_tests PRIVATE hardware_loop)
 # Compile the real wrapper, but replace vendor calls rather than linking GPIO.
 jjam_add_test(display_tests display_test.cpp mocks/waveshare.cpp
   "${PROJECT_SOURCE_DIR}/display/DisplayWaveshare.cpp"
-  "${WAVESHARE_C_ROOT}/lib/Fonts/font20.c")
+  "${WAVESHARE_C_ROOT}/lib/Fonts/font20.c"
+  "${WAVESHARE_C_ROOT}/lib/Fonts/font12.c")
 target_include_directories(display_tests PRIVATE "${PROJECT_SOURCE_DIR}")
 target_link_libraries(display_tests PRIVATE waveshare_headers)
+
+jjam_add_test(button_input_tests button_input_test.cpp)
+target_link_libraries(button_input_tests PRIVATE hardware_loop)
+
+jjam_add_test(buttons_lgpio_tests buttons_lgpio_test.cpp
+  "${PROJECT_SOURCE_DIR}/src/buttons_lgpio.cpp")
+target_include_directories(buttons_lgpio_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mocks/lgpio")
+target_link_libraries(buttons_lgpio_tests PRIVATE hardware_loop)
+
+# Exercise the bundled painter/font routines as well as the wrapper mocks.
+jjam_add_test(display_render_tests display_render_test.cpp
+  "${PROJECT_SOURCE_DIR}/display/DisplayWaveshare.cpp"
+  "${WAVESHARE_C_ROOT}/lib/GUI/GUI_Paint.c"
+  "${WAVESHARE_C_ROOT}/lib/Fonts/font20.c"
+  "${WAVESHARE_C_ROOT}/lib/Fonts/font12.c")
+target_include_directories(display_render_tests PRIVATE "${PROJECT_SOURCE_DIR}")
+target_link_libraries(display_render_tests PRIVATE waveshare_headers m)

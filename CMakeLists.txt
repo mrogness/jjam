@@ -9,7 +9,8 @@ option(JJAM_BUILD_APP "Build the Raspberry Pi application and device backends" O
 include(CTest)
 
 # The same loop is linked by the application and by hardware-free unit tests.
-add_library(hardware_loop src/hardware_loop.cpp)
+add_library(hardware_loop src/hardware_loop.cpp src/button_input.cpp
+  src/command_input.cpp)
 target_include_directories(hardware_loop PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}/src"
   "${CMAKE_CURRENT_SOURCE_DIR}/tts/include"
@@ -17,24 +18,30 @@ target_include_directories(hardware_loop PUBLIC
 
 add_subdirectory(display)
 
-if(JJAM_CAMERA)
+if(JJAM_CAMERA AND NOT JJAM_BUILD_APP)
   find_package(PkgConfig REQUIRED)
   add_subdirectory(camera)
 endif()
 
 if(JJAM_BUILD_APP)
   find_package(PkgConfig REQUIRED)
+  # Existing camera sources are linked directly; camera/ remains unchanged.
+  pkg_check_modules(LIBCAMERA REQUIRED IMPORTED_TARGET libcamera)
+  list(PREPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}/camera/pngwriter")
+  find_package(PNGwriter 0.7.0 CONFIG REQUIRED)
+  find_library(LIBYUV_LIBRARY NAMES yuv REQUIRED)
   add_subdirectory(camera)
   add_subdirectory(tts)
   pkg_check_modules(TESSERACT REQUIRED IMPORTED_TARGET tesseract)
   pkg_check_modules(LEPTONICA REQUIRED IMPORTED_TARGET lept)
 
-  add_executable(ocr_app src/main.cpp ocr/ocr.cpp)
-  target_link_libraries(ocr_app PRIVATE hardware_loop display tts
-    PkgConfig::TESSERACT PkgConfig::LEPTONICA)
-  add_dependencies(ocr_app camera_hello)
+  add_executable(ocr_app src/main.cpp src/buttons_lgpio.cpp ocr/ocr.cpp
+    camera/RPiCamera.cpp camera/PNGImgWrite.cpp)
+  target_link_libraries(ocr_app PRIVATE hardware_loop display tts ${LGPIO_LIBRARY}
+    PkgConfig::TESSERACT PkgConfig::LEPTONICA
+    PkgConfig::LIBCAMERA PNGwriter::PNGwriter ${LIBYUV_LIBRARY})
+  target_compile_features(ocr_app PRIVATE cxx_std_20)
   target_compile_definitions(ocr_app PRIVATE
-    CAMERA_EXECUTABLE="$<TARGET_FILE:camera_hello>"
     PIPER_EXECUTABLE_DEFAULT="${PIPER_EXECUTABLE}"
     PIPER_MODEL_DEFAULT="${PIPER_MODEL}"
   )
