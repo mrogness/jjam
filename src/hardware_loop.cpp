@@ -1,3 +1,6 @@
+/** @file hardware_loop.cpp
+ * @brief Device-independent capture, recognition, synthesis and playback flow.
+ */
 #include "hardware_loop.h"
 
 #include <ostream>
@@ -37,10 +40,10 @@ bool playSentences(const Audio &audio, LoopServices &services,
       const auto command = services.readCommand(100);
       if (!command) continue;
       if (*command == "q") return false;
-      if (*command == "s") return true;
+      if (*command == "s" || *command == "o") return true;
       if (*command == "n") { ++i; break; }
       if (*command == "b") { if (i > 0) --i; break; }
-      if (*command == "r") break;
+      if (*command == "r" || *command == "l") break;
     }
   }
   return true;
@@ -52,12 +55,14 @@ void runHardwareLoop(LoopServices &services, std::ostream &out,
   Audio audio;
   bool running = true;
   out << "Run from the repository root. Commands require Enter.\n"
-         "o=capture/read/speak, l=replay, p=preview status, q=quit\n";
-  services.showStatus("Ready: o + Enter");
+         "o=capture/read/speak (stop during playback), l=replay (restart during playback),\n"
+         "b=previous, n=next, p=preview availability, q=quit\n";
+  services.showStatus("Ready: press Capture");
   while (running) {
+    // Input failures are fatal; pipeline failures below remain recoverable.
+    const auto command = services.readCommand(-1);
+    if (!command) continue;
     try {
-      const auto command = services.readCommand(-1);
-      if (!command) continue;
       if (*command == "q") break;
       if (*command == "p") { services.showPreview(); continue; }
       if (*command == "o") {
@@ -79,10 +84,10 @@ void runHardwareLoop(LoopServices &services, std::ostream &out,
       } else {
         out << "Use o, l, p, or q, then Enter.\n";
       }
-      if (running && !audio.empty()) services.showStatus("Ready: o or l");
+      if (running && !audio.empty()) services.showStatus("Ready: Capture or Replay");
     } catch (const std::exception &error) {
       errors << "Error: " << error.what() << '\n';
-      services.showStatus("Error: see console");
+      services.showStatus(std::string("Error: ") + error.what());
     }
   }
 }
