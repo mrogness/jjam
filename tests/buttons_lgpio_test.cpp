@@ -22,7 +22,9 @@ protected:
   const hardware::ButtonPins pins{5, 6, 26, 16};
   void SetUp() override {
     gpio = &mock;
-    unsetenv("JJAM_BUTTON_PINS"); unsetenv("JJAM_BUTTON_ACTIONS"); unsetenv("JJAM_GPIOCHIP");
+    // Keep the mock wiring independent of the physical case's default pins.
+    setenv("JJAM_BUTTON_PINS", "5,6,26,16", 1);
+    unsetenv("JJAM_BUTTON_ACTIONS"); unsetenv("JJAM_GPIOCHIP");
   }
   void TearDown() override {
     gpio = nullptr;
