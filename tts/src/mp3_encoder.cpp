@@ -1,3 +1,6 @@
+/** @file mp3_encoder.cpp
+ * @brief Read PCM WAV data and encode it with the LAME library.
+ */
 #include "tts/mp3_encoder.h"
 
 #include <algorithm>
@@ -17,21 +20,36 @@ namespace tts {
 
 namespace {
 
+/** @brief WAV audio data used by the MP3 encoder.
+ */
 struct WavAudio {
-    int channels = 0;
-    int sampleRate = 0;
-    std::vector<short> samples;  // 16-bit, interleaved if stereo
+    int channels = 0; ///< Number of audio channels, either one or two.
+    int sampleRate = 0; ///< Sample rate in samples per second.
+    std::vector<short> samples; ///< 16-bit PCM samples, interleaved for stereo.
 };
 
-// WAV files store numbers little-endian.
+/** @brief Read an unsigned 16-bit little-endian integer.
+ * @param p Pointer to at least two bytes.
+ * @return Decoded integer value.
+ */
 std::uint16_t readU16(const unsigned char* p) {
     return static_cast<std::uint16_t>(p[0] | (p[1] << 8));
 }
+
+/** @brief Read an unsigned 32-bit little-endian integer.
+ * @param p Pointer to at least four bytes.
+ * @return Decoded integer value.
+ */
 std::uint32_t readU32(const unsigned char* p) {
     return static_cast<std::uint32_t>(p[0]) | (static_cast<std::uint32_t>(p[1]) << 8) |
            (static_cast<std::uint32_t>(p[2]) << 16) | (static_cast<std::uint32_t>(p[3]) << 24);
 }
 
+/** @brief Read the supported PCM format and samples from a WAV file.
+ * @param path WAV file path.
+ * @return Parsed mono or stereo, 16-bit PCM audio.
+ * @throws std::runtime_error If the file is invalid, unsupported, or empty.
+ */
 WavAudio readWav(const fs::path& path) {
     std::ifstream in(path, std::ios::binary);
     if (!in) throw std::runtime_error("Could not open WAV file: " + path.string());
@@ -87,7 +105,10 @@ WavAudio readWav(const fs::path& path) {
     return wav;
 }
 
-// Makes sure lame_close() is always called, even if we throw.
+/** @brief RAII owner for a LAME encoder handle.
+ * @details Closes the handle when it is non-null, including during exception
+ * unwinding.
+ */
 struct LameHandle {
     lame_t gfp = lame_init();
     ~LameHandle() {
@@ -97,6 +118,8 @@ struct LameHandle {
 
 }  // namespace
 
+/** @copydoc tts::wavToMp3
+ */
 void wavToMp3(const fs::path& wavPath, const fs::path& mp3Path, int bitrateKbps) {
     WavAudio wav = readWav(wavPath);
 

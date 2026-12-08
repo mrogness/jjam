@@ -1,3 +1,6 @@
+/** @file sentence_splitter.cpp
+ * @brief Implement sentence boundary detection and whitespace trimming.
+ */
 #include "tts/sentence_splitter.h"
 
 #include <cctype>
@@ -6,6 +9,10 @@ namespace tts {
 
 namespace {
 
+/** @brief Remove leading and trailing whitespace from a string.
+ * @param s String to trim.
+ * @return A trimmed copy of @p s.
+ */
 std::string trim(const std::string& s) {
     std::size_t begin = 0;
     std::size_t end = s.size();
@@ -16,6 +23,8 @@ std::string trim(const std::string& s) {
 
 }  // namespace
 
+/** @copydoc tts::splitIntoSentences
+ */
 std::vector<std::string> splitIntoSentences(const std::string& text) {
     std::vector<std::string> sentences;
     std::string current;

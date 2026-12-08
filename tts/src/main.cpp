@@ -1,11 +1,14 @@
-// tts_reader: command-line tool for testing the TTS module on its own.
-//
-//   tts_reader <input.txt> <output_dir> [--model voice.onnx] [--piper path]
-//   tts_reader --split-only <input.txt>
-//
-// The first form writes output_dir/sentence_001.mp3, sentence_002.mp3, ...
-// plus output_dir/index.txt. The second just prints the sentences, which is
-// handy for checking how OCR text gets split without running Piper.
+/** @file main.cpp
+ * @brief Command-line frontend for sentence splitting and TTS generation.
+ *
+ * `tts_reader` either prints split sentences or generates one MP3 per sentence.
+ *
+ * Usage:
+ * - `tts_reader <input.txt> <output_dir> [--model voice.onnx] [--piper path]`
+ *   generates MP3s and `output_dir/index.txt`.
+ * - `tts_reader --split-only <input.txt>` prints detected sentences without
+ *   running Piper.
+ */
 
 #include <exception>
 #include <iostream>
@@ -25,6 +28,9 @@
 
 namespace {
 
+/** @brief Print the supported command-line forms.
+ * @param program Executable name to show in the usage text.
+ */
 void printUsage(const char* program) {
     std::cerr << "Usage:\n"
               << "  " << program << " <input.txt> <output_dir> [--model voice.onnx] [--piper path]\n"
@@ -33,6 +39,11 @@ void printUsage(const char* program) {
 
 }  // namespace
 
+/** @brief Parse command-line options and run the requested TTS operation.
+ * @param argc Number of command-line arguments.
+ * @param argv Command-line argument strings.
+ * @return Zero on success, nonzero for invalid arguments or processing errors.
+ */
 int main(int argc, char* argv[]) {
     std::string piperExecutable = PIPER_EXECUTABLE_DEFAULT;
     std::string model = PIPER_MODEL_DEFAULT;

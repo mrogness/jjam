@@ -1,3 +1,6 @@
+/** @file tts_pipeline.cpp
+ * @brief Implement ordered, per-sentence MP3 generation and indexing.
+ */
 #include "tts/tts_pipeline.h"
 
 #include <fstream>
@@ -14,13 +17,19 @@ namespace tts {
 
 namespace {
 
+/** @brief Format a one-based sentence number as an MP3 filename.
+ * @param index One-based sentence number.
+ * @return Filename in the `sentence_NNN.mp3` format.
+ */
 std::string mp3FileName(std::size_t index) {
     std::ostringstream name;
     name << "sentence_" << std::setw(3) << std::setfill('0') << index << ".mp3";
     return name.str();
 }
 
-// Removes files from a previous page so old sentences are never played.
+/** @brief Remove prior generated sentence files and the old index.
+ * @param dir Output directory to clean.
+ */
 void clearOldOutput(const fs::path& dir) {
     for (const auto& entry : fs::directory_iterator(dir)) {
         if (!entry.is_regular_file()) continue;
@@ -33,6 +42,8 @@ void clearOldOutput(const fs::path& dir) {
 
 }  // namespace
 
+/** @copydoc tts::readTextFile
+ */
 std::string readTextFile(const fs::path& path) {
     std::ifstream in(path, std::ios::binary);
     if (!in) throw std::runtime_error("Could not open text file: " + path.string());
@@ -41,6 +52,8 @@ std::string readTextFile(const fs::path& path) {
     return contents.str();
 }
 
+/** @copydoc tts::textFileToMp3s
+ */
 std::vector<SentenceAudio> textFileToMp3s(const fs::path& textFile,
                                           const fs::path& outputDir,
                                           const PiperTTS& piper,

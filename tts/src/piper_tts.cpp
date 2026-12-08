@@ -1,3 +1,6 @@
+/** @file piper_tts.cpp
+ * @brief Validate Piper configuration and invoke speech synthesis.
+ */
 #include "tts/piper_tts.h"
 
 #include <cstdlib>
@@ -11,8 +14,10 @@ namespace tts {
 
 namespace {
 
-// Wraps a string in single quotes so the shell treats it as one argument,
-// even if it contains spaces or special characters.
+/** @brief Quote one argument for the POSIX shell.
+ * @param s Argument value.
+ * @return A single-quoted shell representation with embedded quotes escaped.
+ */
 std::string shellQuote(const std::string& s) {
     std::string out = "'";
     for (char c : s) {
@@ -28,6 +33,8 @@ std::string shellQuote(const std::string& s) {
 
 }  // namespace
 
+/** @copydoc tts::PiperTTS::PiperTTS
+ */
 PiperTTS::PiperTTS(std::string piperExecutable, fs::path modelPath)
     : piperExecutable_(std::move(piperExecutable)), modelPath_(std::move(modelPath)) {
     if (modelPath_.empty()) {
@@ -46,6 +53,8 @@ PiperTTS::PiperTTS(std::string piperExecutable, fs::path modelPath)
     }
 }
 
+/** @copydoc tts::PiperTTS::synthesizeToWav
+ */
 void PiperTTS::synthesizeToWav(const std::string& text, const fs::path& wavPath) const {
     // The text goes to Piper through a file on stdin, never on the command
     // line, so OCR text can't break (or inject into) the shell command.
