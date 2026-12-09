@@ -6,8 +6,8 @@ To keep RPiCamera as flexible as possible, its constructor is pretty bare and re
 
 To get to a functional object, the following steps should be followed:
 1. **Construct a RPiCamera**. At this point the CameraManager and available cameras constructor will be initialized.
-2. **Use the `getAvailableCameras()` method** to get a list of selectable cameras available to the application. The index of this vector will be used to select an active camera.
-3. **Set a camera as active with `setActiveCamera()`** using its index from within `getAvailableCameras()`
+2. **Use the `getAvailableCameras()` method** to get a list of selectable cameras IDs available to the application. The ID of the camera will be needed to make it active later.
+3. **Set a camera as active with `setActiveCamera()`** using its ID, available through `getAvailableCameras()`
 4. **Get a `CameraConfig` object** for the active camera using the `createConfig()` method. Give the method the desired `libcamera::StreamRole` that the configuration should follow.
 5. **Make extra configurations** using the methods inside `CameraConfig`, then **set camera configurations** using `makeConfiguration()`. Frame buffers will be created and allocated at this time.
 6. **Set the request handler with `setRequestHandler()`**. This may be run multiple times until the camera is started if necessary. Use any request handler for the necessary task (such as exporting a PNG)
@@ -29,7 +29,7 @@ Current request handlers are as follows:
 
 ## Implementation Notes
 ### Exceptions
-The classes in these namespaces will throw the `RPICamera::CameraInitException` (and rarely the `RPiCamera::RequestHandler::RequestHandleException`) without there being any `catch` statements along the way.
+The classes in these namespaces will throw the `RPiCamera::CameraInitException` (and rarely the `RPiCamera::RequestHandler::RequestHandleException`) without there being any `catch` statements along the way.
 
 Most `RPICamera::CameraInitException`s are thrown when client code failed to use the class in the right way (such as starting the camera before configurations have been made), though sometimes these may be used to report issues with libcamera.
 
