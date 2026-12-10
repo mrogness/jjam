@@ -23,6 +23,7 @@
 #include "../camera/RequestHandler/StillFramePNG.h"
 #include "../display/display.h"
 #include "../ocr/ocr.h"
+#include "../ocr/pipeline.h"
 #include "buttons_lgpio.h"
 #include "command_input.h"
 #include "hardware_loop.h"
@@ -199,6 +200,7 @@ int main() try {
   }
   hardware::CommandInput input(buttons.get());
   const fs::path imagePath = "capture.png";
+  const fs::path processedImagePath = "capture_processed.png";
   const fs::path textPath = "ocr/text/text_out.txt";
   const fs::path outputDir = "output";
   std::unique_ptr<tts::PiperTTS> piper;
@@ -212,7 +214,10 @@ int main() try {
         fs::create_directories(textPath.parent_path());
         return captureImage(imagePath);
       },
-      [&] { return runOCR(imagePath.string(), textPath.string()); },
+      [&] {
+        return runPipeline(imagePath.string(), processedImagePath.string()) &&
+               runOCR(processedImagePath.string(), textPath.string());
+      },
       [&](const tts::SentenceReadyCallback &onReady) {
         return tts::textFileToMp3s(textPath, outputDir, *piper, onReady);
       },

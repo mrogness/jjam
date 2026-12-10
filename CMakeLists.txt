@@ -34,12 +34,17 @@ if(JJAM_BUILD_APP)
   add_subdirectory(tts)
   pkg_check_modules(TESSERACT REQUIRED IMPORTED_TARGET tesseract)
   pkg_check_modules(LEPTONICA REQUIRED IMPORTED_TARGET lept)
+  find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
 
   add_executable(ocr_app src/main.cpp src/buttons_lgpio.cpp ocr/ocr.cpp
-    camera/RPiCamera.cpp camera/PNGImgWrite.cpp)
+    ocr/pipeline.cpp ocr/ImageSetup.cpp ocr/preprocessor.cpp
+    ocr/textFinder.cpp ocr/deskewer.cpp camera/RPiCamera.cpp
+    camera/PNGImgWrite.cpp)
+  target_include_directories(ocr_app PRIVATE ${OpenCV_INCLUDE_DIRS})
   target_link_libraries(ocr_app PRIVATE hardware_loop display tts ${LGPIO_LIBRARY}
     PkgConfig::TESSERACT PkgConfig::LEPTONICA
-    PkgConfig::LIBCAMERA PNGwriter::PNGwriter ${LIBYUV_LIBRARY})
+    PkgConfig::LIBCAMERA PNGwriter::PNGwriter ${LIBYUV_LIBRARY}
+    ${OpenCV_LIBS})
   target_compile_features(ocr_app PRIVATE cxx_std_20)
   target_compile_definitions(ocr_app PRIVATE
     PIPER_EXECUTABLE_DEFAULT="${PIPER_EXECUTABLE}"

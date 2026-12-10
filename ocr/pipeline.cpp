@@ -5,9 +5,10 @@
 
 #include "pipeline.h"
 
+#include <filesystem>
 #include <opencv2/opencv.hpp>
 
-#include "imageSetup.h"
+#include "ImageSetup.h"
 #include "preprocessor.h"
 #include "textFinder.h"
 #include "deskewer.h"
@@ -25,6 +26,8 @@ bool runPipeline(
     {
         return false;
     }
+
+    std::filesystem::create_directories("debug");
 
     std::cout << "Step 1" << std::endl;
 
