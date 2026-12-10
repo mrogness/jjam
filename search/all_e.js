@@ -1,20 +1,14 @@
 var searchData=
 [
-  ['set_5fbutton_5factions_0',['set_button_actions',['../classdisplay_1_1Display.html#a6efc19f68487b5f6bc2ba58e6e971d95',1,'display::Display']]],
-  ['setactivecamera_1',['setActiveCamera',['../classRPiCamera_1_1RPiCamera.html#a285d2b05a1d8d797cae154058f2bf643',1,'RPiCamera::RPiCamera']]],
-  ['setrequesthandler_2',['setRequestHandler',['../classRPiCamera_1_1RPiCamera.html#a03888fbff21a073748d286df9ecc5350',1,'RPiCamera::RPiCamera']]],
-  ['setresolution_3',['setResolution',['../classRPiCamera_1_1CameraConfig.html#a8a802abfc743a496026d2cf19c56ea10',1,'RPiCamera::CameraConfig']]],
-  ['setup_4',['setup',['../classRPiCamera_1_1RequestHandler_1_1CameraInfo.html#a631de322bffdea91ca6b56bce2ecd6b8',1,'RPiCamera::RequestHandler::CameraInfo::setup()'],['../classRPiCamera_1_1RequestHandler_1_1Empty.html#a1dc8158dcf614ae255cd1d66eb4ba032',1,'RPiCamera::RequestHandler::Empty::setup()'],['../classRPiCamera_1_1RequestHandler_1_1AbstractRequestHandler.html#afa7c51f3efac742c21bba7156ddf6664',1,'RPiCamera::RequestHandler::AbstractRequestHandler::setup()'],['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html#a2f09ae22fedf07d6637b84b27c0a437f',1,'RPiCamera::RequestHandler::StillFramePNG::setup()']]],
-  ['show_5focr_5fstatus_5',['show_ocr_status',['../classdisplay_1_1Display.html#a9c1247d08ea1c252336ba9cd3bd8805e',1,'display::Display']]],
-  ['show_5fpreview_5ffeed_6',['show_preview_feed',['../classdisplay_1_1Display.html#abad0a304552b337d40195dfb42909b8c',1,'display::Display']]],
-  ['show_5fstatus_7',['show_status',['../classdisplay_1_1Display.html#a137e44f0ec42f4a26d0bfba5c4c2bb17',1,'display::Display']]],
-  ['show_5ftts_5fstatus_8',['show_tts_status',['../classdisplay_1_1Display.html#ab2bc12520ae1397317ddf5feec1ab6c7',1,'display::Display']]],
-  ['showpreview_9',['showPreview',['../structhardware_1_1LoopServices.html#a7f2a0914d2b59f1fee761b7e3d43fc7c',1,'hardware::LoopServices']]],
-  ['showstatus_10',['showStatus',['../structhardware_1_1LoopServices.html#a91d10c3321b27994be98d8a54d058889',1,'hardware::LoopServices']]],
-  ['startcamera_11',['startCamera',['../classRPiCamera_1_1RPiCamera.html#af0a2adc612bbb30c7e669874343c7c58',1,'RPiCamera::RPiCamera']]],
-  ['startplayback_12',['startPlayback',['../structhardware_1_1LoopServices.html#aebab6fa91f0d555f767c345a4c546ce5',1,'hardware::LoopServices']]],
-  ['stillframepng_13',['StillFramePNG',['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html',1,'RPiCamera::RequestHandler::StillFramePNG'],['../classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html#aa1085f7bf824d20d6a87dc00d50e54b9',1,'RPiCamera::RequestHandler::StillFramePNG::StillFramePNG()']]],
-  ['stopcamera_14',['stopCamera',['../classRPiCamera_1_1RPiCamera.html#aa36b360a41577ca996776de001d85f8a',1,'RPiCamera::RPiCamera']]],
-  ['stopplayback_15',['stopPlayback',['../structhardware_1_1LoopServices.html#a96250c399eb158dd429a638123291151',1,'hardware::LoopServices']]],
-  ['synthesize_16',['synthesize',['../structhardware_1_1LoopServices.html#a9a370f88dbb257842077b5e826f340a2',1,'hardware::LoopServices']]]
+  ['read_0',['read',['../classhardware_1_1CommandInput.html#ace48f716e0398922355b7bcb4c17ccd7',1,'hardware::CommandInput']]],
+  ['readcommand_1',['readCommand',['../structhardware_1_1LoopServices.html#af64f0a6b419dda8ba0d0f6f2600e47c4',1,'hardware::LoopServices']]],
+  ['readhigh_2',['readHigh',['../classhardware_1_1GpioButtons.html#ae95a85145ae8dc2f6829994fbfa6ab73',1,'hardware::GpioButtons']]],
+  ['readlevel_3',['ReadLevel',['../classhardware_1_1ButtonInput.html#acfa9e12ddbf7e7cdde5a540879e37ad0',1,'hardware::ButtonInput']]],
+  ['recognize_4',['recognize',['../structhardware_1_1LoopServices.html#a28a2bd2fda286bd833bb1700ac0dbf39',1,'hardware::LoopServices']]],
+  ['requesthandleexception_5',['RequestHandleException',['../classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html#a5808f562e87b23130708e850b3492732',1,'RPiCamera::RequestHandler::RequestHandleException::RequestHandleException()'],['../classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html',1,'RPiCamera::RequestHandler::RequestHandleException']]],
+  ['rotatedbox_6',['rotatedBox',['../structTextLocation.html#a42a42610cc5e0070f9ce295e8c2d1d6e',1,'TextLocation']]],
+  ['rpicamera_7',['RPiCamera',['../classRPiCamera.html',1,'RPiCamera'],['../classRPiCamera_1_1RPiCamera.html#a2b6b1b31ac7d4d45e5748d3a4e151f70',1,'RPiCamera::RPiCamera::RPiCamera()'],['../classRPiCamera_1_1RPiCamera.html',1,'RPiCamera::RPiCamera']]],
+  ['runhardwareloop_8',['runHardwareLoop',['../hardware__loop_8cpp.html#a255c3d8d0f400ec3f9462599baec6394',1,'hardware']]],
+  ['runocr_9',['runOCR',['../ocr_8cpp.html#a6fc8c721bd85e3245bdb31ac38377c5b',1,'runOCR(const std::string &amp;imagePath, const std::string &amp;outputPath):&#160;ocr.cpp'],['../ocr_8h.html#a6fc8c721bd85e3245bdb31ac38377c5b',1,'runOCR(const std::string &amp;imagePath, const std::string &amp;outputPath):&#160;ocr.cpp']]],
+  ['runpipeline_10',['runPipeline',['../pipeline_8cpp.html#af860eda9dee2f11b7ed569ac7f539cef',1,'runPipeline(const std::string &amp;inputPath, const std::string &amp;outputPath):&#160;pipeline.cpp'],['../pipeline_8h.html#a9c4d4649686234abb85659c64afb154e',1,'runPipeline(const std::string &amp;imagePath, const std::string &amp;outPath):&#160;pipeline.cpp']]]
 ];

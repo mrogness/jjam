@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['readcommand_0',['readCommand',['../structhardware_1_1LoopServices.html#af64f0a6b419dda8ba0d0f6f2600e47c4',1,'hardware::LoopServices']]],
-  ['recognize_1',['recognize',['../structhardware_1_1LoopServices.html#a28a2bd2fda286bd833bb1700ac0dbf39',1,'hardware::LoopServices']]]
+  ['image_0',['image',['../structProcessedRegion.html#a08622cc8ca75690dba82708132e70454',1,'ProcessedRegion']]]
 ];

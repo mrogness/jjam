@@ -24,5 +24,7 @@ var annotated_dup =
     ] ],
     [ "CameraInitException", "classCameraInitException.html", null ],
     [ "PNGImgWrite", "classPNGImgWrite.html", null ],
-    [ "RPiCamera", "classRPiCamera.html", null ]
+    [ "ProcessedRegion", "structProcessedRegion.html", "structProcessedRegion" ],
+    [ "RPiCamera", "classRPiCamera.html", null ],
+    [ "TextLocation", "structTextLocation.html", "structTextLocation" ]
 ];

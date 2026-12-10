@@ -6,5 +6,6 @@ var searchData=
   ['close_3',['close',['../classRPiCamera_1_1CameraConfig.html#aa11fad0c427e99113b827de217af13f1',1,'RPiCamera::CameraConfig::close()'],['../classRPiCamera_1_1RPiCamera.html#a0769cc6077ea4c91920701bb9ba9c30a',1,'RPiCamera::RPiCamera::close()']]],
   ['commandinput_4',['CommandInput',['../classhardware_1_1CommandInput.html#a1c736105cf4e58654690456cb5d76340',1,'hardware::CommandInput']]],
   ['commands_5',['commands',['../classhardware_1_1GpioButtons.html#adec1eb304ec31d52b0e2ceb6de7d6f6b',1,'hardware::GpioButtons']]],
-  ['createconfig_6',['createConfig',['../classRPiCamera_1_1RPiCamera.html#a1fc96a2350a2c74549631b9d379e2bcc',1,'RPiCamera::RPiCamera']]]
+  ['createconfig_6',['createConfig',['../classRPiCamera_1_1RPiCamera.html#a1fc96a2350a2c74549631b9d379e2bcc',1,'RPiCamera::RPiCamera']]],
+  ['createworkingimage_7',['createWorkingImage',['../preprocessor_8cpp.html#af445dcb462b924b4b9c0bca9387feb3b',1,'createWorkingImage(const cv::Mat &amp;original, cv::Mat &amp;working):&#160;preprocessor.cpp'],['../preprocessor_8h.html#af445dcb462b924b4b9c0bca9387feb3b',1,'createWorkingImage(const cv::Mat &amp;original, cv::Mat &amp;working):&#160;preprocessor.cpp']]]
 ];

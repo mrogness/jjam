@@ -12,5 +12,6 @@ var searchData=
   ['command_5finput_2eh_9',['command_input.h',['../command__input_8h.html',1,'']]],
   ['commandinput_10',['CommandInput',['../classhardware_1_1CommandInput.html#a1c736105cf4e58654690456cb5d76340',1,'hardware::CommandInput::CommandInput()'],['../classhardware_1_1CommandInput.html',1,'hardware::CommandInput']]],
   ['commands_11',['commands',['../classhardware_1_1GpioButtons.html#adec1eb304ec31d52b0e2ceb6de7d6f6b',1,'hardware::GpioButtons']]],
-  ['createconfig_12',['createConfig',['../classRPiCamera_1_1RPiCamera.html#a1fc96a2350a2c74549631b9d379e2bcc',1,'RPiCamera::RPiCamera']]]
+  ['createconfig_12',['createConfig',['../classRPiCamera_1_1RPiCamera.html#a1fc96a2350a2c74549631b9d379e2bcc',1,'RPiCamera::RPiCamera']]],
+  ['createworkingimage_13',['createWorkingImage',['../preprocessor_8cpp.html#af445dcb462b924b4b9c0bca9387feb3b',1,'createWorkingImage(const cv::Mat &amp;original, cv::Mat &amp;working):&#160;preprocessor.cpp'],['../preprocessor_8h.html#af445dcb462b924b4b9c0bca9387feb3b',1,'createWorkingImage(const cv::Mat &amp;original, cv::Mat &amp;working):&#160;preprocessor.cpp']]]
 ];

@@ -18,6 +18,8 @@ var hierarchy =
     [ "hardware::LoopServices", "structhardware_1_1LoopServices.html", null ],
     [ "PNGImgWrite", "classPNGImgWrite.html", null ],
     [ "RPiCamera::PNGImgWrite", "classRPiCamera_1_1PNGImgWrite.html", null ],
+    [ "ProcessedRegion", "structProcessedRegion.html", null ],
     [ "RPiCamera", "classRPiCamera.html", null ],
-    [ "RPiCamera::RPiCamera", "classRPiCamera_1_1RPiCamera.html", null ]
+    [ "RPiCamera::RPiCamera", "classRPiCamera_1_1RPiCamera.html", null ],
+    [ "TextLocation", "structTextLocation.html", null ]
 ];
