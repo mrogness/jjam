@@ -31,7 +31,7 @@ using namespace std::chrono_literals;
 static std::shared_ptr<Camera> camera;
 
 // Define PNGImgWriter
-static std::promise<std::unique_ptr<PNGImgWrite>> writerPromise;
+static std::promise<std::unique_ptr<RPiCamera::PNGImgWrite>> writerPromise;
 
 /*
 Sync CPU to buffer in order to ensure proper cacheing when reading JPEG data
@@ -82,7 +82,7 @@ static void requestComplete(Request *request){
         std::cout << std::endl;
 
         std::filesystem::path existingFile = "./capture.png";
-        if(!picAssembled && metadata.sequence == 60){
+        if(!picAssembled && metadata.sequence == 10){
             const StreamConfiguration &cfg = bufferPair.first->configuration();
             // std::cout << "Format: " << cfg.pixelFormat.toString()
             //     << ", width: " << cfg.size.width
@@ -174,7 +174,7 @@ static void requestComplete(Request *request){
             
             // Set imgWriter
             //(rgbData, rgbData.size(), width, height, rgbStride, "capture.png");
-            auto writer = std::make_unique<PNGImgWrite>(std::move(rgbData), static_cast<int>(width), static_cast<int>(height), rgbStride, "capture.png");
+            auto writer = std::make_unique<RPiCamera::PNGImgWrite>(std::move(rgbData), static_cast<int>(width), static_cast<int>(height), rgbStride, "capture.png");
             // Deliver the writer to main().
             writerPromise.set_value(std::move(writer));
 

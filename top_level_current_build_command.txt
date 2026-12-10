@@ -1,6 +1,8 @@
 cd ~/jjam
 
 cmake -S . -B build-app \
+  -DJJAM_BUILD_APP=ON \
+  -DBUILD_TESTING=OFF \
   -DPIPER_EXECUTABLE="$HOME/.local/share/pipx/venvs/piper-tts/bin/piper" \
   -DPIPER_MODEL="$HOME/piper-voices/en_US-ryan-low.onnx"
 
