@@ -46,3 +46,6 @@ output/
 # Test images
 *.jpg
 *.png
+
+#vcpkg
+vcpkg_installed/
