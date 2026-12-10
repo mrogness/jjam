@@ -22,12 +22,35 @@ bool createWorkingImage(
 
     cv::Mat gray;
 
-    // Convert the original image to grayscale.
-    cv::cvtColor(
-        original,
-        gray,
-        cv::COLOR_BGR2GRAY
-    );
+    if (original.channels() == 1)
+    {
+        gray = original;
+    }
+    else if (original.channels() == 3)
+    {
+        cv::cvtColor(original, gray, cv::COLOR_BGR2GRAY);
+    }
+    else if (original.channels() == 4)
+    {
+        cv::cvtColor(original, gray, cv::COLOR_BGRA2GRAY);
+    }
+    else
+    {
+        std::cerr << "Unsupported image channel count: "
+                  << original.channels() << std::endl;
+        return false;
+    }
+
+    if (gray.depth() == CV_16U)
+    {
+        gray.convertTo(gray, CV_8U, 1.0 / 257.0);
+    }
+    else if (gray.depth() != CV_8U)
+    {
+        std::cerr << "Unsupported image depth for thresholding: "
+                  << gray.depth() << std::endl;
+        return false;
+    }
 
     // Save the grayscale image for debugging.
     cv::imwrite(
