@@ -1,3 +1,8 @@
+/**
+ * @file ocr.cpp
+ * @brief Implementation of OCR functions using Tesseract.
+ */
+
 #include "ocr.h"
 
 #include <fstream>
@@ -7,23 +12,25 @@
 #include <tesseract/baseapi.h>
 
 bool runOCR(const std::string &imagePath,
-            const std::string &outputPath) {
-
-    // Create tesseract instance
+            const std::string &outputPath)
+{
+    // Create a Tesseract OCR engine instance.
     tesseract::TessBaseAPI api;
 
-    // Initialize tesseract with English language
-    if (api.Init("ocr/tessdata", "eng")) {
+    // Initialize Tesseract using the English language model.
+    if (api.Init("ocr/tessdata", "eng"))
+    {
         std::cout << "Failed to initialize Tesseract."
                   << std::endl;
 
         return false;
     }
 
-    // Load image
+    // Load the input image.
     Pix *image = pixRead(imagePath.c_str());
 
-    if (!image) {
+    if (!image)
+    {
         std::cout << "Failed to load image: "
                   << imagePath << std::endl;
 
@@ -32,12 +39,13 @@ bool runOCR(const std::string &imagePath,
         return false;
     }
 
-    // Run tesseract on image
+    // Run OCR on the image.
     api.SetImage(image);
 
     char *text = api.GetUTF8Text();
 
-    if (!text) {
+    if (!text)
+    {
         std::cout << "Tesseract failed."
                   << std::endl;
 
@@ -47,10 +55,11 @@ bool runOCR(const std::string &imagePath,
         return false;
     }
 
-    // Create output file
+    // Create the output text file.
     std::ofstream outputFile(outputPath);
 
-    if (!outputFile.is_open()) {
+    if (!outputFile.is_open())
+    {
         std::cout << "Failed to create output file."
                   << std::endl;
 
@@ -62,7 +71,7 @@ bool runOCR(const std::string &imagePath,
         return false;
     }
 
-    // Save tesseract text to output file
+    // Write the recognized text to the output file.
     outputFile << text;
 
     std::cout << "Tesseract complete."
@@ -71,7 +80,7 @@ bool runOCR(const std::string &imagePath,
     std::cout << "Output saved to "
               << outputPath << std::endl;
 
-    // Cleanup
+    // Release allocated resources.
     outputFile.close();
 
     delete[] text;
