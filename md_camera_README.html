@@ -99,8 +99,8 @@ Basic usage</h1>
 <p>To keep <a class="el" href="classRPiCamera.html" title="Object-oriented wrapper around libcamera for Raspberry Pi cameras.">RPiCamera</a> as flexible as possible, its constructor is pretty bare and requires use of other methods to create a usable object.</p>
 <p>To get to a functional object, the following steps should be followed:</p><ol type="1">
 <li><b>Construct a <a class="el" href="classRPiCamera.html" title="Object-oriented wrapper around libcamera for Raspberry Pi cameras.">RPiCamera</a></b>. At this point the CameraManager and available cameras constructor will be initialized.</li>
-<li><b>Use the <code>getAvailableCameras()</code> method</b> to get a list of selectable cameras available to the application. The index of this vector will be used to select an active camera.</li>
-<li><b>Set a camera as active with <code>setActiveCamera()</code></b> using its index from within <code>getAvailableCameras()</code></li>
+<li><b>Use the <code>getAvailableCameras()</code> method</b> to get a list of selectable cameras IDs available to the application. The ID of the camera will be needed to make it active later.</li>
+<li><b>Set a camera as active with <code>setActiveCamera()</code></b> using its ID, available through <code>getAvailableCameras()</code></li>
 <li><b>Get a <code>CameraConfig</code> object</b> for the active camera using the <code>createConfig()</code> method. Give the method the desired <code>libcamera::StreamRole</code> that the configuration should follow.</li>
 <li><b>Make extra configurations</b> using the methods inside <code>CameraConfig</code>, then <b>set camera configurations</b> using <code>makeConfiguration()</code>. Frame buffers will be created and allocated at this time.</li>
 <li><b>Set the request handler with <code>setRequestHandler()</code></b>. This may be run multiple times until the camera is started if necessary. Use any request handler for the necessary task (such as exporting a PNG)</li>
@@ -123,8 +123,8 @@ Request Handlers</h1>
 Implementation Notes</h1>
 <h2><a class="anchor" id="autotoc_md5"></a>
 Exceptions</h2>
-<p>The classes in these namespaces will throw the <code>RPICamera::CameraInitException</code> (and rarely the <code><a class="el" href="classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html">RPiCamera::RequestHandler::RequestHandleException</a></code>) without there being any <code>catch</code> statements along the way.</p>
-<p>Most <code>RPICamera::CameraInitException</code>s are thrown when client code failed to use the class in the right way (such as starting the camera before configurations have been made), though sometimes these may be used to report issues with libcamera.</p>
+<p>The classes in these namespaces will throw the <code><a class="el" href="classRPiCamera_1_1CameraInitException.html">RPiCamera::CameraInitException</a></code> (and rarely the <code><a class="el" href="classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html">RPiCamera::RequestHandler::RequestHandleException</a></code>) without there being any <code>catch</code> statements along the way.</p>
+<p>Most <code><a class="el" href="classRPiCamera_1_1CameraInitException.html">RPiCamera::CameraInitException</a></code>s are thrown when client code failed to use the class in the right way (such as starting the camera before configurations have been made), though sometimes these may be used to report issues with libcamera.</p>
 <p>A <code><a class="el" href="classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html">RPiCamera::RequestHandler::RequestHandleException</a></code> is only thrown if its pointer to the active camera becomes stale, which should not happen in regular use. (Though you may want to catch to avoid core dumps) </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
