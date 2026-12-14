@@ -27,6 +27,15 @@ bool loadImage(
         return false;
     }
 
+    if (image.depth() == CV_16U)
+    {
+        image.convertTo(
+            image,
+            CV_8U,
+            1.0 / 257.0
+        );
+    }
+
     // Remove the alpha channel if present.
     if (image.channels() == 4)
     {
