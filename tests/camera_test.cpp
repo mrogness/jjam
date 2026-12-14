@@ -25,12 +25,16 @@ TEST_F(CameraTest, TestUninitErr){
 TEST_F(CameraTest, TestUninitErr2){
     if(vID != ""){
         cam.setActiveCamera(vID);
-        cam.makeConfiguration(cam.createConfig(libcamera::StreamRole::StillCapture));
-        EXPECT_THROW(cam.startCamera(), CameraInitException);
+    }
+    else if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
     }
     else{
         GTEST_SKIP() << "Could not find virtual camera";
     }
+    
+    cam.makeConfiguration(cam.createConfig(libcamera::StreamRole::StillCapture));
+    EXPECT_THROW(cam.startCamera(), CameraInitException);
 }
 
 }
