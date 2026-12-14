@@ -1,4 +1,6 @@
+#include "gtest/gtest.h"
 #include <gtest/gtest.h>
+#include <libcamera/libcamera.h>
 #include "../camera/RPiCamera.h"
 
 namespace RPiCamera::Test{
@@ -17,4 +19,20 @@ protected:
         }
     }
 };
+
+TEST_F(CameraTest, TestUninitErr){
+    EXPECT_THROW(cam.startCamera(), CameraInitException);
+}
+
+TEST_F(CameraTest, TestUninitErr2){
+    if(vID != ""){
+        cam.setActiveCamera(vID);
+        cam.makeConfiguration(cam.createConfig(libcamera::StreamRole::StillCapture));
+        EXPECT_THROW(cam.startCamera(), CameraInitException);
+    }
+    else{
+        GTEST_SKIP() << "Could not find virtual camera";
+    }
+}
+
 }
