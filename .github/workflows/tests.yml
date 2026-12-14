@@ -18,10 +18,11 @@ jobs:
       - name: Install libcamera dependancies
         run: |
           sudo apt update
-          sudo apt install -y libcamera-dev libcamera-tools linux-modules-extra-$(uname -r)
+          sudo apt install -y libcamera-dev libcamera-tools
       - name: Load vimc kernel module for libcamera tests
         run: |
-          sudo modprobe vimc
+          sudo apt install -y linux-modules-extra-azure
+          sudo modprobe vimc || sudo insmod $(find /lib/modules -name "vimc.ko*" | head -n 1)
           sudo chmod 666 /dev/media* /dev/video*
           cam -l
       - name: Configure
