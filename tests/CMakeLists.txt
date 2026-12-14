@@ -52,6 +52,11 @@ endfunction()
 # target_link_libraries(display_render_tests PRIVATE waveshare_headers m)
 
 pkg_check_modules(LIBCAMERA REQUIRED IMPORTED_TARGET libcamera)
-jjam_add_test(camera_tests camera_test.cpp)
+jjam_add_test(
+  camera_tests camera_test.cpp
+  "${PROJECT_SOURCE_DIR}/camera/RPiCamera.cpp"
+  "${PROJECT_SOURCE_DIR}/camera/CameraConfig.h"
+)
+target_include_directories(camera_tests PRIVATE "${PROJECT_SOURCE_DIR}")
 target_link_libraries(camera_tests PRIVATE
   PkgConfig::LIBCAMERA ${LIBYUV_LIBRARY})
