@@ -10,8 +10,6 @@ protected:
     std::string vID = "";
     
     CameraTest(){
-        cam = RPiCamera();
-
         for(std::string &id : cam.getAvailableCameras()){
             if(id.find("Sensor A") != std::string::npos){
                 vID = id;
