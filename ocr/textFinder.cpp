@@ -99,7 +99,7 @@ bool detectTextRegions(
         }
 
         // Add padding around the merged text region.
-        const int margin = 40;
+        const int margin = 0;
 
         mergedBox.x -= margin;
         mergedBox.y -= margin;
