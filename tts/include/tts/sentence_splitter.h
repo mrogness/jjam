@@ -1,3 +1,6 @@
+/** @file sentence_splitter.h
+ * @brief Split OCR text into speakable sentence strings.
+ */
 #pragma once
 
 #include <string>
@@ -5,9 +8,11 @@
 
 namespace tts {
 
-// Splits text into sentences. A sentence ends at '.', '!' or '?' followed by
-// whitespace or the end of the text. Line breaks inside a sentence are
-// turned into spaces.
+/** @brief Split text at sentence-ending punctuation.
+ * @param text Input text. Line breaks within sentences are treated as spaces.
+ * @return Non-empty, trimmed sentences in their original order. A sentence
+ * ends at '.', '!' or '?' when followed by whitespace or the end of the text.
+ */
 std::vector<std::string> splitIntoSentences(const std::string& text);
 
 }  // namespace tts
