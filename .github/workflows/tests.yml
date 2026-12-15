@@ -11,14 +11,20 @@ permissions:
 
 jobs:
   unit-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - name: Install libcamera dependancies
         run: |
           sudo apt update
-          sudo apt install -y libcamera-dev
+          sudo apt install -y libcamera-dev libcamera-tools
+      - name: Load vimc kernel module for libcamera tests
+        run: |
+          sudo apt install -y linux-modules-extra-$(uname -r)
+          sudo modprobe vimc
+          sudo chmod 666 /dev/media* /dev/video*
+          cam -l
       - name: Configure
         run: >-
           cmake -S . -B build-tests
