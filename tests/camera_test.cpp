@@ -2,6 +2,7 @@
 #include <gtest/gtest.h>
 #include <libcamera/libcamera.h>
 #include "../camera/RPiCamera.h"
+#include "camera/CameraInitException.h"
 
 namespace RPiCamera::Test{
 class CameraTest : public testing::Test {
@@ -37,6 +38,17 @@ TEST_F(CameraTest, TestSetActiveCam){
 
     cam.setActiveCamera(thisID);
     EXPECT_EQ(cam.getActiveCameraID(), thisID);
+}
+
+TEST_F(CameraTest, TestCreateConfigNoCamera){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    EXPECT_THROW(cam.createConfig(libcamera::StreamRole::StillCapture), CameraInitException);
 }
 
 }
