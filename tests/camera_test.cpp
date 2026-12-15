@@ -30,19 +30,24 @@ TEST_F(CameraTest, TestUninitErr){
     EXPECT_THROW(cam.startCamera(), CameraInitException);
 }
 
-TEST_F(CameraTest, TestUninitErr2){
-    if(vID != ""){
-        cam.setActiveCamera(vID);
-    }
-    else if(cam.getAvailableCameras().size() > 0){
-        cam.setActiveCamera(cam.getAvailableCameras()[0]);
-    }
-    else{
-        GTEST_SKIP() << "Could not find virtual camera";
-    }
-    
-    cam.makeConfiguration(cam.createConfig(libcamera::StreamRole::StillCapture));
-    EXPECT_THROW(cam.startCamera(), CameraInitException);
+TEST_F(MockCameraTest, TestSetActiveCamEmptyList){
+    MockRPiCamera mockCam;
+    EXPECT_CALL(mockCam, getAvailableCameras())
+        .WillOnce(testing::Return(std::vector<std::string>{}));
+
+    EXPECT_CALL(mockCam, setActiveCamera(testing::_)).Times(0);
+
+    EXPECT_FALSE(initFirstCam(mockCam));
+}
+
+TEST_F(MockCameraTest, TestSetActiveCam){
+    MockRPiCamera mockCam;
+    EXPECT_CALL(mockCam, getAvailableCameras())
+        .WillOnce(testing::Return(std::vector<std::string>{"TestCam"}));
+
+    EXPECT_CALL(mockCam, setActiveCamera(testing::_)).Times(1);
+
+    EXPECT_TRUE(initFirstCam(mockCam));
 }
 
 }
