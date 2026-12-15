@@ -7,26 +7,14 @@ namespace RPiCamera::Test{
 class CameraTest : public testing::Test {
 protected:
     RPiCamera cam;
-    std::string vID = "";
-    
-    CameraTest(){
-        for(std::string &id : cam.getAvailableCameras()){
-            if(id.find("Sensor A") != std::string::npos){
-                vID = id;
-            }
-        }
-    }
 };
 
-TEST_F(CameraTest, TestUninitErr){
+TEST_F(CameraTest, TestPrematureSetup){
     EXPECT_THROW(cam.startCamera(), CameraInitException);
 }
 
-TEST_F(CameraTest, TestUninitErr2){
-    if(vID != ""){
-        cam.setActiveCamera(vID);
-    }
-    else if(cam.getAvailableCameras().size() > 0){
+TEST_F(CameraTest, TestPrematureSetup2){
+    if(cam.getAvailableCameras().size() > 0){
         cam.setActiveCamera(cam.getAvailableCameras()[0]);
     }
     else{
@@ -40,10 +28,7 @@ TEST_F(CameraTest, TestUninitErr2){
 TEST_F(CameraTest, TestSetActiveCam){
     std::string thisID;
 
-    if(vID != ""){
-        thisID = vID;
-    }
-    else if(cam.getAvailableCameras().size() > 0){
+    if(cam.getAvailableCameras().size() > 0){
         thisID = cam.getAvailableCameras()[0];
     }
     else{
