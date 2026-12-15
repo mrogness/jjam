@@ -4,6 +4,7 @@
 #include "gtest/gtest.h"
 #include <gtest/gtest.h>
 #include <libcamera/libcamera.h>
+#include <memory>
 #include "camera/RPiCamera.h"
 #include "camera/CameraInitException.h"
 #include "camera/RequestHandler/Empty.h"
@@ -26,10 +27,19 @@ protected:
 
     void expectSequence(MockRequestHandler &mock){
         InSequence sequence;
-        EXPECT_CALL(mock, setup());
-        EXPECT_CALL(mock, fulfillRequest(_));
-        EXPECT_CALL(mock, end());
-        EXPECT_CALL(mock, finish());
+        EXPECT_CALL(mock, setup()).Times(1);
+        EXPECT_CALL(mock, fulfillRequest(_)).Times(AtLeast(1));
+        EXPECT_CALL(mock, end()).Times(1);
+        EXPECT_CALL(mock, finish()).Times(1);
+    }
+
+    void expectSequenceNoFinish(MockRequestHandler &mock){
+        EXPECT_CALL(mock, finish()).Times(0);
+
+        InSequence sequence;
+        EXPECT_CALL(mock, setup()).Times(1);
+        EXPECT_CALL(mock, fulfillRequest(_)).Times(AtLeast(1));
+        EXPECT_CALL(mock, end()).Times(1);
     }
 
     ~TestRequestHandler(){ cam.close(); }
@@ -127,12 +137,13 @@ TEST_F(TestRequestHandler, RequestMethodsExecuted){
         GTEST_SKIP() << "Could not find camera";
     }
 
+    auto mock = std::make_shared<MockRequestHandler>();
+    expectSequence(*mock);
+
     CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
     cam.makeConfiguration(config);
-    cam.setRequestHandler(std::make_shared<MockRequestHandler>());
+    cam.setRequestHandler(mock);
     cam.startCamera();
-
-    EXPECT_TRUE(cam.isRunning());
     cam.close();
 }
 
@@ -164,5 +175,26 @@ TEST_F(TestRequestHandler, SetReqHandlerTrueOnSuccess){
     cam.makeConfiguration(config);
 
     EXPECT_TRUE(cam.setRequestHandler(std::make_shared<MockRequestHandler>()));
+}
+
+TEST_F(TestRequestHandler, StopRunsReqEnd){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    auto mock = std::make_shared<MockRequestHandler>();
+    expectSequenceNoFinish(*mock);
+
+    CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
+    cam.makeConfiguration(config);
+    cam.setRequestHandler(mock);
+    cam.startCamera();
+    cam.stopCamera();
+
+    // Run test before cleanup
+    ASSERT_TRUE(Mock::VerifyAndClearExpectations(mock.get()));
 }
 }
