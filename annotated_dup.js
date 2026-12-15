@@ -17,9 +17,6 @@ var annotated_dup =
         [ "RequestHandleException", "classRPiCamera_1_1RequestHandler_1_1RequestHandleException.html", "classRPiCamera_1_1RequestHandler_1_1RequestHandleException" ],
         [ "StillFramePNG", "classRPiCamera_1_1RequestHandler_1_1StillFramePNG.html", "classRPiCamera_1_1RequestHandler_1_1StillFramePNG" ]
       ] ],
-      [ "Test", null, [
-        [ "CameraTest", "classRPiCamera_1_1Test_1_1CameraTest.html", null ]
-      ] ],
       [ "CameraConfig", "classRPiCamera_1_1CameraConfig.html", "classRPiCamera_1_1CameraConfig" ],
       [ "CameraInitException", "classRPiCamera_1_1CameraInitException.html", "classRPiCamera_1_1CameraInitException" ],
       [ "PNGImgWrite", "classRPiCamera_1_1PNGImgWrite.html", "classRPiCamera_1_1PNGImgWrite" ],

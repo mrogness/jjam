@@ -21,8 +21,5 @@ var hierarchy =
     [ "ProcessedRegion", "structProcessedRegion.html", null ],
     [ "RPiCamera", "classRPiCamera.html", null ],
     [ "RPiCamera::RPiCamera", "classRPiCamera_1_1RPiCamera.html", null ],
-    [ "testing::Test", null, [
-      [ "RPiCamera::Test::CameraTest", "classRPiCamera_1_1Test_1_1CameraTest.html", null ]
-    ] ],
     [ "TextLocation", "structTextLocation.html", null ]
 ];
