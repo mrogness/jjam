@@ -68,6 +68,17 @@ bool detectTextRegions(
             continue;
         }
 
+        // adding to try and ignore the lines showing up from shadows on the paper boarder
+        if (box.width > original.cols * 0.8)
+        {
+            continue;
+        }
+
+        if (box.height > original.rows * 0.8)
+        {
+            continue;
+        }
+
         TextLocation region;
 
         region.boundingBox = box;
@@ -99,7 +110,7 @@ bool detectTextRegions(
         }
 
         // Add padding around the merged text region.
-        const int margin = 0;
+        const int margin = 100;
 
         mergedBox.x -= margin;
         mergedBox.y -= margin;

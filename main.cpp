@@ -15,7 +15,7 @@ int main()
     try
     {
         const std::string imagePath =
-            "ocr/images/MVP_skew.png";
+            "ocr/images/debug_MVP.png";
 
         const std::string processedPath =
             "ocr/images/processed.png";

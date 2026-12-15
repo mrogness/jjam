@@ -79,7 +79,7 @@ bool createWorkingImage(
     cv::Mat kernel =
         cv::getStructuringElement(
             cv::MORPH_RECT,
-            cv::Size(1, 5)
+            cv::Size(5, 1)
         );
 
     cv::morphologyEx(
