@@ -42,7 +42,6 @@ private:
     std::promise<std::unique_ptr<PNGImgWrite>> writerPromise;
     std::future<std::unique_ptr<PNGImgWrite>> writerFuture;
     std::unique_ptr<PNGImgWrite> writer;
-    std::vector<std::uint8_t> rgb;
     const char *filename;
     bool debug;
 
@@ -157,6 +156,10 @@ public:
                 const unsigned char *data = static_cast<const unsigned char *>(mapping) + plane.offset;
 
                 // Other guardrails. If these activate, unmap
+                if(imgSize == 0 || imgSize > plane.length){
+                    munmap(mapping, mappingEnd);
+                    throw std::runtime_error("Invalid JPEG size");
+                }
                 if(syncBuffer(plane.fd.get(), DMA_BUF_SYNC_START | DMA_BUF_SYNC_READ) == -1){
                     munmap(mapping, mappingEnd);
                     throw std::runtime_error("Could not prepare buffer for reading");
@@ -198,7 +201,6 @@ public:
                     rgbData.data(), rgbStride,
                     width, height
                 );
-                rgb = rgbData;
 
                 if(debug){
                     std::cout << "Sync CPU cash, unmap\n";
@@ -239,14 +241,6 @@ public:
         writer->writePNG();
         std::cout << "done writing png\n";
     }
-
-    /**
-     * @brief Get a formatted vector of RGB values
-     *
-     * Get a formatted vector of RGB values. Useful for unit tests
-     * @returns @c std::vector<std::uint8_t> Vector of RGB data
-     */
-    std::vector<std::uint8_t> getFormattedRGB(){ return rgb; }
 };
 
 } // namespace RPiCamera::RequestHandler
