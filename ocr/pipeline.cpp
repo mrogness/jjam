@@ -29,7 +29,7 @@ bool runPipeline(
 
     std::filesystem::create_directories("debug");
 
-    std::cout << "Step 1" << std::endl;
+    std::cout << "image loaded" << std::endl;
 
     cv::imwrite(
         "debug/01_starting.png",
@@ -46,7 +46,7 @@ bool runPipeline(
         return false;
     }
 
-    std::cout << "Step 2" << std::endl;
+    std::cout << "working image created" << std::endl;
 
     std::vector<TextLocation> regions;
 
@@ -59,7 +59,7 @@ bool runPipeline(
         return false;
     }
 
-    std::cout << "Step 3" << std::endl;
+    std::cout << "Text Regions detected" << std::endl;
 
     if (regions.empty())
     {
@@ -77,56 +77,7 @@ bool runPipeline(
         return false;
     }
 
-    std::cout << "Step 4" << std::endl;
-
-    cv::Mat cropWorking;
-
-    // Step 5: Preprocess the deskewed image for a second
-    // round of text detection.
-    if (!createWorkingImage(
-            deskewed,
-            cropWorking))
-    {
-        return false;
-    }
-
-    std::cout << "Step 5" << std::endl;
-
-    std::vector<TextLocation> cropRegions;
-
-    // Step 6: Detect the refined text region.
-    if (!detectTextRegions(
-            deskewed,
-            cropWorking,
-            cropRegions))
-    {
-        return false;
-    }
-
-    std::cout << "Step 6" << std::endl;
-
-    // Crop the image to the refined text region.
-    if (!cropRegions.empty())
-    {
-        cv::Rect cropBox =
-            cropRegions[0].boundingBox;
-
-        cropBox &= cv::Rect(
-            0,
-            0,
-            deskewed.cols,
-            deskewed.rows
-        );
-
-        if (cropBox.width > 0 &&
-            cropBox.height > 0)
-        {
-            deskewed =
-                deskewed(cropBox).clone();
-        }
-    }
-
-    std::cout << "Step 7" << std::endl;
+    std::cout << "image deskewed" << std::endl;
 
     cv::Mat padded;
 
@@ -144,6 +95,8 @@ bool runPipeline(
         cv::BORDER_CONSTANT,
         cv::Scalar(255, 255, 255)
     );
+
+        std::cout << "margin added" << std::endl;
 
     cv::Mat gray;
 
@@ -167,9 +120,14 @@ bool runPipeline(
         gray
     );
 
+        std::cout << "Pipeline complete" << std::endl;
+
+
     // Save the output image for OCR.
     return cv::imwrite(
         outputPath,
         gray
     );
+
+
 }

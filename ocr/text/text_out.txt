@@ -1,1 +1,6 @@
-Skew testing angled
+This is a demo of our computer science senior
+project. This is generated speech!
+
+We are using a Raspberry Pi and C++.
+
+Hello World.

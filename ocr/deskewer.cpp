@@ -4,7 +4,6 @@
  */
 
 #include "deskewer.h"
-
 #include <iostream>
 #include <vector>
 
@@ -129,7 +128,7 @@ bool deskewRegion(
     }
 
     cv::imwrite(
-        "debug/07_rotated_box.png",
+        "debug/08_rotated_box.png",
         debugImage
     );
 
@@ -180,7 +179,7 @@ bool deskewRegion(
 
     // Save the deskewed region for debugging.
     cv::imwrite(
-        "debug/08_deskewed.png",
+        "debug/09_deskewed.png",
         output
     );
 

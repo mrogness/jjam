@@ -76,10 +76,10 @@ bool detectTextRegions(
         region.rotatedBox =
             cv::minAreaRect(contour);
 
-        std::cout
-            << "Contour angle: "
-            << region.rotatedBox.angle
-            << std::endl;
+        // std::cout
+        //     << "Contour angle: "
+        //     << region.rotatedBox.angle
+        //     << std::endl;
 
         regions.push_back(region);
     }
@@ -146,21 +146,52 @@ bool detectTextRegions(
         mergedRegion.boundingBox =
             mergedBox;
 
-        // Calculate a single orientation angle for the merged region.
+        cv::Mat mask =
+            working(mergedBox);
+
         std::vector<cv::Point> points;
 
         cv::findNonZero(
-            working,
+            mask,
             points
         );
 
+        // Convert points back to image coordinates.
+        for (auto& p : points)
+        {
+            p.x += mergedBox.x;
+            p.y += mergedBox.y;
+        }
+
         mergedRegion.rotatedBox =
             cv::minAreaRect(points);
+
 
         std::cout
             << "Merged angle: "
             << mergedRegion.rotatedBox.angle
             << std::endl;
+
+
+
+        cv::Point2f corners[4];
+        mergedRegion.rotatedBox.points(corners);
+
+        for (int i = 0; i < 4; ++i)
+        {
+            cv::line(
+                debugImage,
+                corners[i],
+                corners[(i + 1) % 4],
+                cv::Scalar(0, 0, 255),
+                2
+            );
+        }
+
+        cv::imwrite(
+            "debug/07_rotated_region.png",
+            debugImage
+        );    
 
         regions.push_back(
             mergedRegion

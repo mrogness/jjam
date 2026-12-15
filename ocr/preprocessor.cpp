@@ -95,9 +95,5 @@ bool createWorkingImage(
         working
     );
 
-    std::cout
-        << "Working image created."
-        << std::endl;
-
     return true;
 }
