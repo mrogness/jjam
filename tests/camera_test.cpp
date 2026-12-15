@@ -73,7 +73,7 @@ TEST_F(CameraTest, TestIsRunning1){
     EXPECT_FALSE(cam.isRunning());
 }
 
-TEST_F(CameraTest, TestIsRunning2){
+TEST_F(TestRequestHandler, TestIsRunning2){
     if(cam.getAvailableCameras().size() > 0){
         cam.setActiveCamera(cam.getAvailableCameras()[0]);
     }
@@ -83,7 +83,7 @@ TEST_F(CameraTest, TestIsRunning2){
 
     CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
     cam.makeConfiguration(config);
-    cam.setRequestHandler(std::make_shared<RequestHandler::Empty>());
+    cam.setRequestHandler(std::make_shared<MockRequestHandler>());
     cam.startCamera();
 
     EXPECT_TRUE(cam.isRunning());
@@ -105,6 +105,20 @@ TEST_F(CameraTest, PrematureSetReqHandler2){
     EXPECT_THROW(cam.setRequestHandler(std::make_shared<RequestHandler::Empty>()), CameraInitException);
 }
 
+TEST_F(CameraTest, NullReqHandler){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
+    cam.makeConfiguration(config);
+
+    EXPECT_THROW(cam.setRequestHandler(nullptr), CameraInitException);
+}
+
 TEST_F(TestRequestHandler, RequestMethodsExecuted){
     if(cam.getAvailableCameras().size() > 0){
         cam.setActiveCamera(cam.getAvailableCameras()[0]);
@@ -122,4 +136,33 @@ TEST_F(TestRequestHandler, RequestMethodsExecuted){
     cam.close();
 }
 
+TEST_F(TestRequestHandler, SetReqHandlerFalseWhenRunnning){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
+    cam.makeConfiguration(config);
+    cam.setRequestHandler(std::make_shared<MockRequestHandler>());
+    cam.startCamera();
+
+    EXPECT_FALSE(cam.setRequestHandler(std::make_shared<MockRequestHandler>()));
+}
+
+TEST_F(TestRequestHandler, SetReqHandlerTrueOnSuccess){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
+    cam.makeConfiguration(config);
+
+    EXPECT_TRUE(cam.setRequestHandler(std::make_shared<MockRequestHandler>()));
+}
 }
