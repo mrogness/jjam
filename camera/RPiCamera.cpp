@@ -232,8 +232,4 @@ void RPiCamera::close() {
     }
 }
 
-std::string RPiCamera::getActiveCameraID(){
-    return camera->id();
-}
-
 } // namespace RPiCamera

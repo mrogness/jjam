@@ -113,16 +113,7 @@ public:
      *
      * The destructor calls this method.
      */
-    void close() override;
-
-    /**
-     * @brief Return ID of active camera
-     *
-     * Returns ID of active camera, not just the camID attribute. Useful for
-     * unit testing.
-     * @returns @c std::string ID of active camera
-     */
-     std::string getActiveCameraID() override;
+    void close();
 };
 
 } // namespace RPiCamera
