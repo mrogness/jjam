@@ -1,3 +1,6 @@
+#include "gmock/gmock.h"
+#include "libcamera/camera.h"
+#include "mocks/mock_request_handler.h"
 #include "gtest/gtest.h"
 #include <gtest/gtest.h>
 #include <libcamera/libcamera.h>
@@ -5,14 +8,31 @@
 #include "camera/CameraInitException.h"
 #include "camera/RequestHandler/Empty.h"
 
+using namespace testing;
+
 namespace RPiCamera::Test{
-class CameraTest : public testing::Test {
+class CameraTest : public Test {
 protected:
     RPiCamera cam;
 
     ~CameraTest(){
         cam.close();
     }
+};
+
+class TestRequestHandler : public Test {
+protected:
+    RPiCamera cam;
+
+    void expectSequence(MockRequestHandler &mock){
+        InSequence sequence;
+        EXPECT_CALL(mock, setup());
+        EXPECT_CALL(mock, fulfillRequest(_));
+        EXPECT_CALL(mock, end());
+        EXPECT_CALL(mock, finish());
+    }
+
+    ~TestRequestHandler(){ cam.close(); }
 };
 
 TEST_F(CameraTest, TestPrematureSetup){
@@ -64,6 +84,38 @@ TEST_F(CameraTest, TestIsRunning2){
     CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
     cam.makeConfiguration(config);
     cam.setRequestHandler(std::make_shared<RequestHandler::Empty>());
+    cam.startCamera();
+
+    EXPECT_TRUE(cam.isRunning());
+    cam.close();
+}
+
+TEST_F(CameraTest, PrematureSetReqHandler1){
+    EXPECT_THROW(cam.setRequestHandler(std::make_shared<RequestHandler::Empty>()), CameraInitException);
+}
+
+TEST_F(CameraTest, PrematureSetReqHandler2){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    EXPECT_THROW(cam.setRequestHandler(std::make_shared<RequestHandler::Empty>()), CameraInitException);
+}
+
+TEST_F(TestRequestHandler, RequestMethodsExecuted){
+    if(cam.getAvailableCameras().size() > 0){
+        cam.setActiveCamera(cam.getAvailableCameras()[0]);
+    }
+    else{
+        GTEST_SKIP() << "Could not find camera";
+    }
+
+    CameraConfig config = cam.createConfig(libcamera::StreamRole::StillCapture);
+    cam.makeConfiguration(config);
+    cam.setRequestHandler(std::make_shared<MockRequestHandler>());
     cam.startCamera();
 
     EXPECT_TRUE(cam.isRunning());
